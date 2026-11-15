@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="day">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Kristine Geranta is a web developer building functional applications with precise, quiet interfaces.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#111214">
   <title>Kristine Geranta — Web Developer</title>
-  <script>if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");try{if(localStorage.getItem("theme-choice")==="night"){document.documentElement.removeAttribute("data-theme");var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.setAttribute("content","#111214");}}catch(e){}</script>
+  <script>if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");try{if(localStorage.getItem("theme-choice")==="day"){document.documentElement.setAttribute("data-theme","day");var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.setAttribute("content","#ffffff");}else{document.documentElement.removeAttribute("data-theme");if(themeMeta)themeMeta.setAttribute("content","#111214");}}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
         </div>
       </nav>
       <p class="availability"><span class="status-dot" aria-hidden="true"></span> Available for Opportunities</p>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="true" aria-label="Switch to night mode">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to day mode">
         <svg class="theme-icon theme-icon-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.3" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 1.7v1.5M8 12.8v1.5M1.7 8h1.5M12.8 8h1.5M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
         <svg class="theme-icon theme-icon-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.2 2.1a4.9 4.9 0 1 0 4.7 6.3A4.2 4.2 0 1 1 9.2 2.1z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
         <span class="theme-label-day">Day</span>
@@ -72,7 +72,7 @@
             <span class="corner corner-bl" aria-hidden="true"></span>
             <span class="corner corner-br" aria-hidden="true"></span>
             <img class="portrait-photo shot-day" src="assets/images/kristine-geranta.jpg?v=4" alt="Kristine Geranta" width="1024" height="981">
-            <img class="portrait-photo shot-night" src="assets/images/kristine-geranta-night.jpg?v=3" alt="Kristine Geranta" width="1024" height="981">
+            <img class="portrait-photo shot-night" src="assets/images/kristine-geranta-night.jpg?v=6" alt="Kristine Geranta" width="1024" height="981">
             <div class="portrait-caption">
               <p class="portrait-name">Kristine Geranta</p>
               <p class="terminal" data-terminal aria-hidden="true">
