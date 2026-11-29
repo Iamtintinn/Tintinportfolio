@@ -113,4 +113,53 @@
       });
     }
   }
+
+  var certificateModal = document.getElementById("certificate-modal");
+  if (certificateModal) {
+    var modalImage = document.getElementById("certificate-modal-image");
+    var modalTitle = document.getElementById("certificate-modal-title");
+    var modalNote = document.getElementById("certificate-modal-note");
+    var lastTrigger = null;
+
+    function closeModal() {
+      if (typeof certificateModal.close === "function") certificateModal.close();
+      else {
+        certificateModal.removeAttribute("open");
+        document.body.classList.remove("modal-open");
+        if (lastTrigger) lastTrigger.focus();
+      }
+    }
+
+    document.querySelectorAll("[data-certificate-preview]").forEach(function (trigger) {
+      trigger.addEventListener("click", function () {
+        lastTrigger = trigger;
+        if (modalImage) {
+          modalImage.src = trigger.getAttribute("data-src");
+          modalImage.alt = trigger.getAttribute("data-alt") || "Certificate preview";
+        }
+        if (modalTitle) modalTitle.textContent = trigger.getAttribute("data-title") || "Certificate preview";
+        if (modalNote) modalNote.textContent = trigger.getAttribute("data-note") || "";
+        document.body.classList.add("modal-open");
+        if (typeof certificateModal.showModal === "function") certificateModal.showModal();
+        else certificateModal.setAttribute("open", "");
+      });
+    });
+
+    certificateModal.querySelectorAll("[data-certificate-close]").forEach(function (button) {
+      button.addEventListener("click", closeModal);
+    });
+
+    certificateModal.addEventListener("click", function (event) {
+      if (event.target === certificateModal) closeModal();
+    });
+
+    certificateModal.addEventListener("close", function () {
+      document.body.classList.remove("modal-open");
+      if (lastTrigger) lastTrigger.focus();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && certificateModal.open) closeModal();
+    });
+  }
 })();
