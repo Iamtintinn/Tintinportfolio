@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case study: Brew &amp; Bean, a coffee shop management system with POS, QR ordering, and kitchen queue by Kristine Geranta.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Brew &amp; Bean — Coffee Shop Management System — Kristine Geranta</title>
+  <script>if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");try{if(localStorage.getItem("theme-choice")==="night"){document.documentElement.removeAttribute("data-theme");var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.setAttribute("content","#111214");}}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css?v=33">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111214'/%3E%3Crect x='7' y='7' width='18' height='18' rx='2' fill='none' stroke='%23A34D5E' stroke-width='1.5'/%3E%3C/svg%3e">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-bar">
+      <a class="wordmark" href="../../index.html" aria-label="Kristine Geranta, home">
+        <span class="logo-mark" aria-hidden="true">KG</span>
+      </a>
+      <nav class="site-nav" id="site-nav-panel" data-nav aria-label="Primary">
+        <div class="site-nav-panel">
+          <a href="../../index.html#top">Home</a>
+          <a href="../../index.html#about">About</a>
+          <a href="../../index.html#skills">Skills</a>
+          <a href="../../index.html#experience">Experience</a>
+          <a href="../../index.html#certifications">Certifications</a>
+          <a href="../../index.html#projects">Projects</a>
+          <a href="../../index.html#contact">Contact</a>
+        </div>
+      </nav>
+      <p class="availability"><span class="status-dot" aria-hidden="true"></span> Available for Opportunities</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="true" aria-label="Switch to night mode">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.3" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 1.7v1.5M8 12.8v1.5M1.7 8h1.5M12.8 8h1.5M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.2 2.1a4.9 4.9 0 1 0 4.7 6.3A4.2 4.2 0 1 1 9.2 2.1z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        <span class="theme-label-day">Day</span>
+        <span class="theme-label-night">Night</span>
+      </button>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Open menu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="content">
+    <article class="case">
+      <header class="case-hero">
+        <div class="wrap">
+          <p class="eyebrow"><a href="../../index.html#projects">Projects</a> <span>// case.study</span></p>
+          <h1>Brew &amp; Bean – Coffee Shop Management System</h1>
+          <p class="lede">A web-based coffee shop management system centralizing point-of-sale transactions, QR-based customer ordering, kitchen queue management, inventory monitoring, and sales reporting.</p>
+          <dl class="hero-meta case-meta">
+            <div>
+              <dt>Role</dt>
+              <dd>Full-stack development</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd>Web development, POS, e-commerce workflows, and database management</dd>
+            </div>
+            <div>
+              <dt>Surface</dt>
+              <dd>Customer ordering interface and administrative management tools</dd>
+            </div>
+          </dl>
+        </div>
+      </header>
+
+      <div class="wrap case-body">
+        <section class="case-stack">
+          <p class="mono-label">Technology stack</p>
+          <div class="stack-board" aria-label="Technology stack">
+            <section class="stack-group">
+              <p class="stack-label">Frontend</p>
+              <ul>
+                <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.2h10L12.2 13 8 14.4 3.8 13 3 2.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M5.2 5h5.6M6 8h4M6.6 11h2.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>HTML</span></li>
+                <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.2 2.8 8 6 12.8M10 3.2 13.2 8 10 12.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>CSS</span></li>
+                <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 5.2h7.6v6.2H4.2z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M6.2 8.3h3.6M8 6.6v3.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>JavaScript</span></li>
+              </ul>
+            </section>
+            <section class="stack-group">
+              <p class="stack-label">Backend</p>
+              <ul>
+                <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="3" width="11.6" height="10" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M5 8h2.2l1.2-2.2L9.6 10 11 8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>PHP</span></li>
+              </ul>
+            </section>
+            <section class="stack-group">
+              <p class="stack-label">Database</p>
+              <ul>
+                <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="4" rx="4.8" ry="1.7" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3.2 4v7.2c0 1 2.1 1.8 4.8 1.8s4.8-.8 4.8-1.8V4M3.2 7.6c0 1 2.1 1.8 4.8 1.8s4.8-.8 4.8-1.8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>MySQL</span></li>
+              </ul>
+            </section>
+            <section class="stack-group">
+              <p class="stack-label">Tools &amp; Deployment</p>
+              <ul>
+                <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.2" cy="3.6" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="4.2" cy="12.4" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="11.8" cy="7" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4.2 5.1v5.8M5.6 4.2c1.8.2 4.4.8 4.7 2.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Git</span></li>
+                <li><span class="tech-badge">GitHub</span></li>
+                <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.6" y="2.6" width="10.8" height="2.8" rx="0.6" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="6.6" width="10.8" height="2.6" rx="0.6" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="10.4" width="10.8" height="2.8" rx="0.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>XAMPP</span></li>
+                <li><span class="tech-badge">VS Code</span></li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <section class="case-overview">
+          <p class="mono-label">Overview</p>
+          <div class="overview-copy">
+            <p>Brew &amp; Bean is a web-based coffee shop management system designed to centralize daily business operations and improve the overall ordering experience for both customers and staff. The platform integrates point-of-sale transactions, digital customer ordering, inventory monitoring, kitchen queue management, and business reporting into one unified environment.</p>
+            <p>At its core is an integrated Point of Sale (POS) system that enables staff to process customer orders, manage transactions, monitor sales, and handle daily operations. Complementing the in-store experience is a QR-based ordering system that allows customers to scan a code using their mobile devices, browse the digital menu, select products, and submit orders without requiring direct assistance from staff. Customers can choose between QR-based payment and payment at the counter, with orders routed through the appropriate processing workflow.</p>
+            <p>The system also features an automated kitchen queue that organizes incoming orders and allows staff to monitor preparation progress. Online-paid orders are forwarded to the kitchen queue after successful payment, while counter-payment orders follow a verification process before proceeding to preparation. This helps maintain an organized workflow between customer ordering, payment confirmation, and kitchen operations.</p>
+            <p>Beyond order processing, Brew &amp; Bean provides inventory management tools for monitoring product availability and stock levels, alongside sales reports that provide insights into revenue, transactions, product performance, and business activity. Its administrative dashboard brings essential operational information together, allowing authorized personnel to manage products, monitor orders, review transactions, and oversee daily business performance.</p>
+            <p>Developed using PHP, MySQL, HTML, CSS, and JavaScript, the platform combines database-driven operations, responsive customer interfaces, and administrative workflows into a centralized coffee shop management solution. By connecting customer ordering with POS transactions, payment handling, kitchen operations, and inventory monitoring, Brew &amp; Bean aims to create a more efficient and organized approach to managing coffee shop operations.</p>
+          </div>
+        </section>
+
+        <section class="case-scope">
+          <p class="mono-label">Core modules</p>
+          <ul class="scope-list">
+            <li>
+              <h2>Point of Sale (POS)</h2>
+              <p>Processes customer transactions, manages orders, and supports in-store sales operations.</p>
+            </li>
+            <li>
+              <h2>QR-Based Customer Ordering</h2>
+              <p>Allows customers to scan a QR code, browse the digital menu, and place orders using their mobile devices.</p>
+            </li>
+            <li>
+              <h2>Digital Menu Management</h2>
+              <p>Displays available products, categories, descriptions, and pricing through a responsive customer-facing interface.</p>
+            </li>
+            <li>
+              <h2>Payment Management</h2>
+              <p>Supports QR-based online payments and counter-payment transactions with corresponding order processing workflows.</p>
+            </li>
+            <li>
+              <h2>Kitchen Queue Management</h2>
+              <p>Organizes incoming orders and tracks their preparation status through a centralized kitchen queue.</p>
+            </li>
+            <li>
+              <h2>Inventory Management</h2>
+              <p>Monitors product stocks, inventory movements, and availability to support daily operations.</p>
+            </li>
+            <li>
+              <h2>Sales &amp; Business Reports</h2>
+              <p>Provides detailed sales summaries, transaction records, product performance, and business analytics.</p>
+            </li>
+            <li>
+              <h2>Order Management</h2>
+              <p>Centralizes customer orders and tracks their progress from submission to completion.</p>
+            </li>
+            <li>
+              <h2>Session &amp; QR Access Management</h2>
+              <p>Monitors authorized QR menu sessions, device activity, and session expiration for better access control and security.</p>
+            </li>
+            <li>
+              <h2>Administrative Dashboard</h2>
+              <p>Provides centralized access to operational information, management tools, and system activities.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="case-foundation">
+          <p class="mono-label">Technical foundation</p>
+          <p>Server-rendered PHP, MySQL, HTML, CSS, and JavaScript, with integrated QR-based ordering, payment workflows, inventory management, and automated kitchen order processing.</p>
+        </section>
+
+        <aside class="case-panel">
+          <p class="mono-label">Live Demo &amp; Repository</p>
+          <div class="feature-actions">
+            <a class="btn btn-primary" href="https://brewandbean.site.je" target="_blank" rel="noopener noreferrer">Live Demo</a>
+            <a class="btn btn-primary" href="https://github.com/Iamtintinn/coffee_shop_system" target="_blank" rel="noopener noreferrer">View Repository</a>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bar">
+      <a href="../../index.html#projects">Projects</a>
+      <p>Kristine Geranta · Web developer</p>
+      <a href="../../index.html">Portfolio</a>
+    </div>
+  </footer>
+
+  <script src="../../js/script.js"></script>
+</body>
+</html>
