@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=47">
+  <link rel="stylesheet" href="css/style.css?v=50">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111214'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-size='14' font-weight='700' fill='%23D7A8B0'%3EKG%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -401,7 +401,8 @@
         </header>
 
         <div class="cert-wheel" data-cert-wheel>
-          <div class="cert-wheel__stage" data-cert-stage tabindex="0" role="listbox" aria-label="Certificates" aria-activedescendant="cert-card-0">
+          <div class="cert-wheel__frame">
+            <div class="cert-wheel__stage" data-cert-stage tabindex="0" role="listbox" aria-label="Certificates" aria-activedescendant="cert-card-0">
             <div class="cert-wheel__wheel" data-cert-wheel-inner>
               <div class="cert-wheel__card" id="cert-card-0" role="option" tabindex="-1" aria-selected="true" data-cert-card data-certificate-preview data-title="Digital Transformation in Information Management Associate Course" data-src="assets/certificates/Digital%20Transformation%20in%20Information%20Management%20Associate%20Course.JPG" data-alt="Digital Transformation in Information Management Associate Course certificate" data-note="Issued October 2, 2026 · Singapore Institute of Multidisciplinary Professions" data-cert-category="Professional Development" data-cert-org="Singapore Institute of Multidisciplinary Professions" data-cert-date="October 2, 2026">
                 <span class="cert-wheel__face">
@@ -449,10 +450,11 @@
               <li><button type="button" data-cert-jump="3">Research Forum 2025</button></li>
               <li><button type="button" data-cert-jump="4">OJT Certificate</button></li>
             </ol>
+            </div>
           </div>
 
           <div class="cert-wheel__details">
-            <div>
+            <div class="cert-wheel__info">
               <p class="mono-label">// active certificate</p>
               <p class="certificate-category" data-cert-detail-category>Professional Development</p>
               <h3 data-cert-detail-title>Digital Transformation in Information Management Associate Course</h3>

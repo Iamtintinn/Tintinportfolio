@@ -2826,19 +2826,33 @@ html[data-theme="day"] .project-card__media::after {
 }
 
 .cert-wheel {
+  --cert-stage-height: clamp(26rem, 64vh, 40rem);
+  --cert-frame-pad: 6rem;
   display: grid;
-  gap: 1.4rem;
+  gap: 2rem;
+}
+
+.cert-wheel__frame {
+  display: grid;
+  place-items: center;
+  height: calc(var(--cert-stage-height) + (var(--cert-frame-pad) * 2));
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  box-shadow: none;
+}
+
+.cert-wheel__frame:has(.cert-wheel__stage:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
 }
 
 .cert-wheel__stage {
   position: relative;
-  height: clamp(26rem, 64vh, 40rem);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background:
-    radial-gradient(ellipse 60% 60% at 50% 50%, rgba(163, 77, 94, 0.12), transparent 65%),
-    var(--card);
+  width: 100%;
+  height: var(--cert-stage-height);
+  overflow: visible;
   cursor: grab;
   touch-action: pan-x;
   user-select: none;
@@ -2846,13 +2860,18 @@ html[data-theme="day"] .project-card__media::after {
   outline: none;
 }
 
+.cert-wheel__stage::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--cert-frame-pad) * -1) 0;
+}
+
 .cert-wheel__stage.is-dragging {
   cursor: grabbing;
 }
 
 .cert-wheel__stage:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -4px;
+  outline: none;
 }
 
 .cert-wheel__wheel {
@@ -2985,27 +3004,78 @@ html[data-theme="day"] .project-card__media::after {
 .cert-wheel__details {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1rem 1.5rem;
-  align-items: start;
-  padding: 1.3rem 1.4rem;
-  border: 1px solid var(--border);
+  gap: 1.25rem 2rem;
+  align-items: center;
+  padding: clamp(1.2rem, 2.4vw, 1.7rem) clamp(1.25rem, 2.8vw, 1.9rem);
+  border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
   border-radius: 16px;
-  background: var(--card);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card) 94%, transparent),
+    color-mix(in srgb, var(--bg-2) 96%, transparent)
+  );
+}
+
+.cert-wheel__info {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.cert-wheel__details .mono-label {
+  margin-bottom: 0.1rem;
+}
+
+.cert-wheel__details .certificate-category {
+  margin-bottom: 0.15rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
 }
 
 .cert-wheel__details h3 {
-  margin-bottom: 0.4rem;
-  font-size: clamp(1.2rem, 2.4vw, 1.65rem);
-  line-height: 1.2;
+  margin: 0 0 0.3rem;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.cert-wheel__details .certificate-org {
+  margin: 0;
+  color: color-mix(in srgb, var(--muted) 90%, var(--text));
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.cert-wheel__details .certificate-date {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+
+.cert-wheel__details .certificate-description {
+  margin: 0.3rem 0 0;
+  max-width: 48rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
 }
 
 .cert-wheel__details .feature-actions {
+  margin-top: 0;
   padding-top: 0;
 }
 
+.cert-wheel__details .btn {
+  white-space: nowrap;
+}
+
 @media (max-width: 900px) {
-  .cert-wheel__stage {
-    height: clamp(22rem, 58vh, 30rem);
+  .cert-wheel {
+    --cert-stage-height: clamp(22rem, 58vh, 30rem);
   }
 
   .cert-wheel__front-title {
@@ -3014,12 +3084,23 @@ html[data-theme="day"] .project-card__media::after {
 
   .cert-wheel__details {
     grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1.15rem;
+  }
+
+  .cert-wheel__details .feature-actions {
+    justify-content: flex-start;
   }
 }
 
 @media (max-width: 640px) {
-  .cert-wheel__stage {
-    height: 26rem;
+  .cert-wheel {
+    --cert-stage-height: 26rem;
+    --cert-frame-pad: 4rem;
+  }
+
+  .cert-wheel__details .feature-actions .btn {
+    width: 100%;
   }
 
   .cert-wheel__index {
