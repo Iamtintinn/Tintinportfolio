@@ -1625,6 +1625,14 @@ body.modal-open {
   margin-bottom: 1rem;
 }
 
+.case-note {
+  max-width: 44rem;
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
 .scope-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
