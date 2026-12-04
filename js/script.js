@@ -169,6 +169,306 @@
     });
   }
 
+  var certWheel = document.querySelector("[data-cert-wheel]");
+  if (certWheel) {
+    var certStage = certWheel.querySelector("[data-cert-stage]");
+    var certWheelInner = certWheel.querySelector("[data-cert-wheel-inner]");
+    var certCards = Array.prototype.slice.call(certWheel.querySelectorAll("[data-cert-card]"));
+    var certIndexButtons = Array.prototype.slice.call(certWheel.querySelectorAll("[data-cert-jump]"));
+    var certRingLabel = certWheel.querySelector("[data-cert-ring-label]");
+    var certFrontTitle = certWheel.querySelector("[data-cert-front-title]");
+    var certIndex = certWheel.querySelector("[data-cert-index]");
+    var certDetailTitle = certWheel.querySelector("[data-cert-detail-title]");
+    var certDetailCategory = certWheel.querySelector("[data-cert-detail-category]");
+    var certDetailOrg = certWheel.querySelector("[data-cert-detail-org]");
+    var certDetailDate = certWheel.querySelector("[data-cert-detail-date]");
+    var certDetailDesc = certWheel.querySelector("[data-cert-detail-desc]");
+    var certDetailView = certWheel.querySelector("[data-cert-detail-view]");
+
+    if (certStage && certWheelInner && certCards.length) {
+      var CERT_CARD_H = 0.38;
+      var CERT_CARD_MAX_W = 0.34;
+      var CERT_CARD_RATIO = 1.45;
+      var CERT_STEP = 40;
+      var CERT_DRUM = 2.22;
+      var CERT_LENS = 2.7;
+      var CERT_RING_R = 1.14;
+      var CERT_BOW = 1.82;
+      var CERT_CULL = 1.6;
+      var CERT_WHEEL_UNITS = 900;
+      var CERT_DRAG_UNITS = 420;
+      var CERT_SETTLE = 140;
+      var CERT_EASE = 0.12;
+
+      var certCount = certCards.length;
+      var certLast = Math.max(certCount - 1, 0);
+      var certTurn = 0;
+      var certTarget = 0;
+      var certActive = -1;
+      var certMetrics = {
+        cardW: 0,
+        cardH: 0,
+        ringR: 0,
+        ringScale: 1,
+        drumR: 0,
+        bow: 0,
+        depth: 0,
+        title: 0,
+        index: 10
+      };
+      var certDragging = false;
+      var certMoved = false;
+      var certStartY = 0;
+      var certLastY = 0;
+      var certSuppressClick = false;
+      var certSettleTimer = 0;
+      var certResizeTimer = 0;
+
+      function certClamp(value, lo, hi) {
+        return Math.min(hi, Math.max(lo, value));
+      }
+
+      function certLerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      function certRad(deg) {
+        return (deg * Math.PI) / 180;
+      }
+
+      function certBowAt(deg, bow) {
+        return -bow * (1 - Math.cos(certRad(deg)));
+      }
+
+      var certMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var certReduced = certMotionQuery.matches;
+
+      function certReadMotion() {
+        certReduced = certMotionQuery.matches;
+      }
+
+      if (certMotionQuery.addEventListener) {
+        certMotionQuery.addEventListener("change", certReadMotion);
+      }
+
+      function certReadMetrics() {
+        var w = certStage.clientWidth;
+        var h = certStage.clientHeight;
+        var cardW = Math.min(h * CERT_CARD_H * CERT_CARD_RATIO, w * CERT_CARD_MAX_W);
+        var cardH = cardW / CERT_CARD_RATIO;
+        var drumR = cardH * CERT_DRUM;
+        var ringR = cardH * CERT_RING_R;
+        var ringScale = certCount
+          ? certClamp((((2 * Math.PI * ringR) / certCount) * 0.82) / (cardW || 1), 0.16, 1)
+          : 1;
+
+        return {
+          cardW: cardW,
+          cardH: cardH,
+          ringR: ringR,
+          ringScale: ringScale,
+          drumR: drumR,
+          bow: cardH * CERT_BOW,
+          depth: cardH * CERT_LENS,
+          title: Math.max(14, cardH * 0.124),
+          index: Math.max(10, cardH * 0.04)
+        };
+      }
+
+      function certSetActive(index) {
+        if (index === certActive) return;
+        certActive = index;
+
+        certCards.forEach(function (card, i) {
+          card.classList.toggle("is-front", i === index);
+          card.setAttribute("aria-selected", i === index ? "true" : "false");
+        });
+
+        certIndexButtons.forEach(function (button, i) {
+          button.classList.toggle("is-active", i === index);
+        });
+
+        var card = certCards[index];
+        if (!card) return;
+
+        var title = card.getAttribute("data-title") || "";
+
+        if (certFrontTitle) certFrontTitle.textContent = title;
+        if (certDetailTitle) certDetailTitle.textContent = title;
+        if (certDetailCategory) certDetailCategory.textContent = card.getAttribute("data-cert-category") || "";
+        if (certDetailOrg) certDetailOrg.textContent = card.getAttribute("data-cert-org") || "";
+        if (certDetailDate) certDetailDate.textContent = card.getAttribute("data-cert-date") || "";
+
+        if (certDetailDesc) {
+          var description = card.getAttribute("data-cert-desc") || "";
+          certDetailDesc.textContent = description;
+          certDetailDesc.hidden = !description;
+        }
+
+        if (certDetailView) {
+          certDetailView.setAttribute("data-title", title);
+          certDetailView.setAttribute("data-src", card.getAttribute("data-src") || "");
+          certDetailView.setAttribute("data-alt", card.getAttribute("data-alt") || "");
+          certDetailView.setAttribute("data-note", card.getAttribute("data-note") || "");
+        }
+
+        certStage.setAttribute("aria-activedescendant", card.id);
+      }
+
+      function certDraw() {
+        window.requestAnimationFrame(certDraw);
+
+        var gap = certTarget - certTurn;
+        if (Math.abs(gap) < 0.0005) certTurn = certTarget;
+        else certTurn += gap * (certReduced ? 1 : CERT_EASE);
+
+        var t = certTurn;
+        var m = certClamp(t, 0, 1);
+        var pos = Math.max(0, t - 1);
+
+        certWheelInner.style.transform = "translateZ(" + (-m * certMetrics.drumR) + "px)";
+
+        certCards.forEach(function (card, i) {
+          var distance = i - pos;
+          var drumDeg = distance * CERT_STEP;
+
+          card.style.transform =
+            "translateX(" + (m * certBowAt(drumDeg, certMetrics.bow)) + "px)" +
+            " rotateZ(" + ((1 - m) * distance * (360 / certCount)) + "deg)" +
+            " translateY(" + (-(1 - m) * certMetrics.ringR) + "px)" +
+            " rotateX(" + (m * drumDeg) + "deg)" +
+            " translateZ(" + (m * certMetrics.drumR) + "px)";
+          card.style.opacity = m > 0.5 && Math.abs(distance) > CERT_CULL ? "0" : "1";
+          card.style.zIndex = String(Math.round(100 - Math.abs(distance) * 2));
+
+          var face = card.firstElementChild;
+          if (face) {
+            face.style.transform = "scale(" + certLerp(certMetrics.ringScale, 1, m) + ")";
+          }
+        });
+
+        if (certRingLabel) certRingLabel.style.opacity = String(1 - m);
+        if (certFrontTitle) certFrontTitle.style.opacity = String(m);
+
+        certSetActive(certClamp(Math.round(pos), 0, certLast));
+      }
+
+      function certTo(next) {
+        certTarget = certClamp(next, 0, certLast + 1);
+      }
+
+      function certLayout() {
+        certMetrics = certReadMetrics();
+        certStage.style.perspective = certMetrics.depth + "px";
+
+        certCards.forEach(function (card) {
+          card.style.width = certMetrics.cardW + "px";
+          card.style.height = certMetrics.cardH + "px";
+          card.style.marginLeft = (-certMetrics.cardW / 2) + "px";
+          card.style.marginTop = (-certMetrics.cardH / 2) + "px";
+        });
+
+        if (certRingLabel) certRingLabel.style.fontSize = certMetrics.title + "px";
+        if (certFrontTitle) certFrontTitle.style.fontSize = certMetrics.title + "px";
+        if (certIndex) certIndex.style.fontSize = certMetrics.index + "px";
+      }
+
+      function certOnWheel(event) {
+        var next = certTarget + event.deltaY / CERT_WHEEL_UNITS;
+        if (next > 0 && next < certLast + 1) event.preventDefault();
+        certTo(next);
+        window.clearTimeout(certSettleTimer);
+        certSettleTimer = window.setTimeout(function () {
+          certTo(Math.round(certTarget));
+        }, CERT_SETTLE);
+      }
+
+      function certOnPointerDown(event) {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        if (event.target.closest(".cert-wheel__index, .cert-wheel__action")) return;
+        certDragging = true;
+        certMoved = false;
+        certStartY = event.clientY;
+        certLastY = event.clientY;
+        certStage.classList.add("is-dragging");
+      }
+
+      function certOnPointerMove(event) {
+        if (!certDragging) return;
+        var delta = certLastY - event.clientY;
+        if (Math.abs(event.clientY - certStartY) > 4) certMoved = true;
+        certLastY = event.clientY;
+        certTo(certTarget + delta / CERT_DRAG_UNITS);
+        if (certMoved && event.cancelable) event.preventDefault();
+      }
+
+      function certOnPointerUp() {
+        if (!certDragging) return;
+        certDragging = false;
+        certStage.classList.remove("is-dragging");
+        if (certMoved) {
+          certSuppressClick = true;
+          window.setTimeout(function () {
+            certSuppressClick = false;
+          }, 300);
+          if (certTarget > 1) certTo(Math.round(certTarget));
+        }
+      }
+
+      function certOnClickCapture(event) {
+        if (!certSuppressClick) return;
+        certSuppressClick = false;
+        event.preventDefault();
+        event.stopPropagation();
+      }
+
+      function certOnKeyDown(event) {
+        if (event.target.closest(".cert-wheel__index")) return;
+
+        if (event.key === "ArrowDown") {
+          certTo(Math.round(certTarget) + 1);
+          event.preventDefault();
+        } else if (event.key === "ArrowUp") {
+          certTo(Math.round(certTarget) - 1);
+          event.preventDefault();
+        } else if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          var activeCard = certCards[certActive];
+          if (activeCard) activeCard.click();
+        }
+      }
+
+      certIndexButtons.forEach(function (button, i) {
+        button.addEventListener("click", function () {
+          certTo(i + 1);
+        });
+      });
+
+      certLayout();
+      certDraw();
+      certStage.addEventListener("wheel", certOnWheel, { passive: false });
+      certStage.addEventListener("pointerdown", certOnPointerDown);
+      window.addEventListener("pointermove", certOnPointerMove, { passive: false });
+      window.addEventListener("pointerup", certOnPointerUp);
+      window.addEventListener("pointercancel", certOnPointerUp);
+      certStage.addEventListener("click", certOnClickCapture, true);
+      certStage.addEventListener("keydown", certOnKeyDown);
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(certLayout);
+      }
+
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(certLayout).observe(certStage);
+      } else {
+        window.addEventListener("resize", function () {
+          window.clearTimeout(certResizeTimer);
+          certResizeTimer = window.setTimeout(certLayout, 120);
+        });
+      }
+    }
+  }
+
   var githubPanel = document.querySelector("[data-github]");
   if (githubPanel && "fetch" in window) {
     var githubUser = "Iamtintinn";
