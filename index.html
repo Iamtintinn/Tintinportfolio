@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=35">
+  <link rel="stylesheet" href="css/style.css?v=45">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111214'/%3E%3Crect x='7' y='7' width='18' height='18' rx='2' fill='none' stroke='%23A34D5E' stroke-width='1.5'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -122,156 +122,72 @@
       </div>
     </section>
 
-    <section class="section" id="projects" data-reveal>
+    <section class="section projects-section" id="projects" data-reveal>
       <div class="wrap">
         <header class="section-head">
           <p class="eyebrow"><span>// 02</span> projects</p>
           <h2>A system with a job to do.</h2>
-          <p class="section-intro">The road and transportation monitoring platform from the public repository.</p>
+          <p class="section-intro">Scroll to rotate through the platforms I've designed and built — each one shipped to solve a real operational problem.</p>
         </header>
+      </div>
 
-        <article class="feature">
-          <figure class="project-shot">
-            <img class="shot-night" src="assets/images/lgu-road-monitoring.png?v=4" alt="Road and Transportation Monitoring homepage" width="926" height="556">
-            <img class="shot-day" src="assets/images/lgu-road-monitoring-day.png" alt="Road and Transportation Monitoring homepage" width="916" height="558">
-          </figure>
-          <div class="feature-copy">
-            <p class="mono-label">// featured</p>
-            <h3>LGU Road &amp; Transportation Monitoring</h3>
-            <p>An interactive road and transportation monitoring platform that streamlines public reporting, project tracking, infrastructure management, and real-time road mapping.</p>
-            <div class="stack-board" aria-label="Technology stack">
-              <section class="stack-group">
-                <p class="stack-label">Frontend</p>
-                <ul>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.2h10L12.2 13 8 14.4 3.8 13 3 2.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M5.2 5h5.6M6 8h4M6.6 11h2.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>HTML</span></li>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.2 2.8 8 6 12.8M10 3.2 13.2 8 10 12.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>CSS</span></li>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 5.2h7.6v6.2H4.2z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M6.2 8.3h3.6M8 6.6v3.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>JavaScript</span></li>
-                </ul>
-              </section>
-              <section class="stack-group">
-                <p class="stack-label">Backend</p>
-                <ul>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="3" width="11.6" height="10" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M5 8h2.2l1.2-2.2L9.6 10 11 8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>PHP</span></li>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="4" rx="4.8" ry="1.7" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3.2 4v7.2c0 1 2.1 1.8 4.8 1.8s4.8-.8 4.8-1.8V4M3.2 7.6c0 1 2.1 1.8 4.8 1.8s4.8-.8 4.8-1.8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>MySQL</span></li>
-                </ul>
-              </section>
-              <section class="stack-group">
-                <p class="stack-label">Mapping &amp; Geospatial</p>
-                <ul>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.4C8 9 4.6 7.6 3.2 3.6 6.4 4.2 9.2 6 12.8 3.6 11.6 8 8 9.6 8 13.4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Leaflet</span></li>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s4.2-3.8 4.2-6.6a4.2 4.2 0 0 0-8.4 0C3.8 10.2 8 14 8 14z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle cx="8" cy="7.2" r="1.3" fill="currentColor"/></svg>TomTom</span></li>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.4" y="2.4" width="11.2" height="11.2" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2.4 6.2h11.2M2.4 9.8h11.2M6.2 2.4v11.2M9.8 2.4v11.2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>ArcGIS</span></li>
-                </ul>
-              </section>
-              <section class="stack-group">
-                <p class="stack-label">AI Integration</p>
-                <ul>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 9.2 6.2 13.6 8 9.2 9.8 8 14.2 6.8 9.8 2.4 8 6.8 6.2 8 1.8z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Google Gemini</span></li>
-                </ul>
-              </section>
-              <section class="stack-group">
-                <p class="stack-label">Tools</p>
-                <ul>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.2" cy="3.6" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="4.2" cy="12.4" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="11.8" cy="7" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4.2 5.1v5.8M5.6 4.2c1.8.2 4.4.8 4.7 2.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Git</span></li>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2.4v3.2M8 2.4v3.2M10.8 2.4v3.2M5.2 5.6c0 1.2.8 2 2.8 2s2.8-.8 2.8-2M8 7.6v6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Fork</span></li>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.6" y="2.6" width="10.8" height="2.8" rx="0.6" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="6.6" width="10.8" height="2.6" rx="0.6" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="10.4" width="10.8" height="2.8" rx="0.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>XAMPP</span></li>
-                </ul>
-              </section>
-            </div>
-            <div class="feature-actions">
-              <a class="btn btn-primary" href="projects/road-monitoring/index.html">View Project</a>
+      <div class="radial-gallery" data-radial-gallery aria-label="Project gallery">
+        <div class="radial-gallery__pin" data-radial-pin>
+          <div class="radial-gallery__stage">
+            <div class="radial-gallery__wheel" data-radial-wheel>
+              <article class="project-card" data-radial-card>
+                <div class="project-card__inner">
+                  <figure class="project-card__media">
+                    <img class="shot-night" src="assets/images/lgu-road-monitoring.png?v=4" alt="Road and Transportation Monitoring homepage" width="926" height="556">
+                    <img class="shot-day" src="assets/images/lgu-road-monitoring-day.png" alt="Road and Transportation Monitoring homepage" width="916" height="558">
+                  </figure>
+                  <div class="project-card__body">
+                    <p class="mono-label">// PROJECT 01</p>
+                    <h3>LGU Road &amp; Transportation Monitoring System</h3>
+                    <p class="project-category">Transportation &amp; Infrastructure</p>
+                    <p class="project-card__desc">An interactive road and transportation monitoring platform that streamlines public reporting, project tracking, infrastructure management, and real-time road mapping.</p>
+                    <a class="btn btn-primary project-card__link" href="projects/road-monitoring/index.html">View Project</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="project-card" data-radial-card>
+                <div class="project-card__inner">
+                  <figure class="project-card__media">
+                    <img src="assets/images/brew-and-bean.png" alt="Brew &amp; Bean coffee shop management and POS system dashboard" width="2560" height="1362">
+                  </figure>
+                  <div class="project-card__body">
+                    <p class="mono-label">// PROJECT 02</p>
+                    <h3>Brew &amp; Bean – Coffee Shop Management &amp; POS System</h3>
+                    <p class="project-category">Business Management &amp; POS</p>
+                    <p class="project-card__desc">A web-based coffee shop management platform featuring a customer-facing website, integrated POS, QR ordering, kitchen queue management, inventory monitoring, and detailed sales reporting.</p>
+                    <a class="btn btn-primary project-card__link" href="projects/brew-and-bean/index.html">View Project</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="project-card" data-radial-card>
+                <div class="project-card__inner">
+                  <figure class="project-card__media">
+                    <img src="assets/images/onegov.png" alt="OneGov PH government services application and tracking system" width="2554" height="1340">
+                  </figure>
+                  <div class="project-card__body">
+                    <p class="mono-label">// PROJECT 03</p>
+                    <h3>OneGov PH – Government Document Application &amp; Tracking System</h3>
+                    <p class="project-category">Government Services</p>
+                    <p class="project-card__desc">A centralized platform that streamlines citizen applications, document processing, payment workflows, and administrative tracking for government services.</p>
+                    <a class="btn btn-primary project-card__link" href="projects/onegov-ph/index.html">View Project</a>
+                  </div>
+                </div>
+              </article>
             </div>
           </div>
-        </article>
 
-        <article class="feature">
-          <figure class="project-shot">
-            <img src="assets/images/brew-and-bean.png" alt="Brew &amp; Bean coffee shop management and POS system dashboard" width="2560" height="1362">
-          </figure>
-          <div class="feature-copy">
-            <p class="mono-label">// featured</p>
-            <h3>Brew &amp; Bean – Coffee Shop Management &amp; POS System</h3>
-            <p>A web-based coffee shop management platform featuring a customer-facing website, integrated Point of Sale (POS), QR-based ordering, kitchen queue management, inventory monitoring, and detailed sales reporting. It provides customers with an accessible digital menu and online ordering experience while equipping staff with centralized tools to manage transactions, payments, orders, inventory, and daily business operations.</p>
-            <div class="stack-board" aria-label="Technology stack">
-              <section class="stack-group">
-                <p class="stack-label">Frontend</p>
-                <ul>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.2h10L12.2 13 8 14.4 3.8 13 3 2.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M5.2 5h5.6M6 8h4M6.6 11h2.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>HTML5</span></li>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.2 2.8 8 6 12.8M10 3.2 13.2 8 10 12.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>CSS3</span></li>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 5.2h7.6v6.2H4.2z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M6.2 8.3h3.6M8 6.6v3.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>JavaScript</span></li>
-                </ul>
-              </section>
-              <section class="stack-group">
-                <p class="stack-label">Backend</p>
-                <ul>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="3" width="11.6" height="10" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M5 8h2.2l1.2-2.2L9.6 10 11 8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>PHP</span></li>
-                </ul>
-              </section>
-              <section class="stack-group">
-                <p class="stack-label">Database</p>
-                <ul>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="4" rx="4.8" ry="1.7" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3.2 4v7.2c0 1 2.1 1.8 4.8 1.8s4.8-.8 4.8-1.8V4M3.2 7.6c0 1 2.1 1.8 4.8 1.8s4.8-.8 4.8-1.8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>MySQL</span></li>
-                </ul>
-              </section>
-              <section class="stack-group">
-                <p class="stack-label">Tools &amp; Deployment</p>
-                <ul>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.2" cy="3.6" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="4.2" cy="12.4" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="11.8" cy="7" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4.2 5.1v5.8M5.6 4.2c1.8.2 4.4.8 4.7 2.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Git</span></li>
-                  <li><span class="tech-badge">GitHub</span></li>
-                </ul>
-              </section>
-            </div>
-            <div class="feature-actions">
-              <a class="btn btn-primary" href="projects/brew-and-bean/index.html">View Project</a>
-            </div>
+          <div class="radial-gallery__cue" aria-hidden="true">
+            <span>Scroll to rotate</span>
+            <span class="radial-gallery__line"></span>
           </div>
-        </article>
-
-        <article class="feature">
-          <figure class="project-shot">
-            <img src="assets/images/onegov.png" alt="OneGov PH government services application and tracking system" width="2554" height="1340">
-          </figure>
-          <div class="feature-copy">
-            <p class="mono-label">// featured</p>
-            <h3>OneGov PH – Government Services Application &amp; Tracking System</h3>
-            <p>A centralized government services assistance and application tracking platform designed to help Filipino citizens access government service information, submit assistance applications, upload requirements, and monitor their application progress through a unified digital portal.</p>
-            <div class="stack-board" aria-label="Technology stack">
-              <section class="stack-group">
-                <p class="stack-label">Frontend</p>
-                <ul>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.2h10L12.2 13 8 14.4 3.8 13 3 2.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M5.2 5h5.6M6 8h4M6.6 11h2.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>HTML</span></li>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.2 2.8 8 6 12.8M10 3.2 13.2 8 10 12.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>CSS</span></li>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 5.2h7.6v6.2H4.2z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M6.2 8.3h3.6M8 6.6v3.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>JavaScript</span></li>
-                </ul>
-              </section>
-              <section class="stack-group">
-                <p class="stack-label">Backend</p>
-                <ul>
-                  <li><span class="tech-badge">Python</span></li>
-                  <li><span class="tech-badge">Flask</span></li>
-                </ul>
-              </section>
-              <section class="stack-group">
-                <p class="stack-label">Database</p>
-                <ul>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="4" rx="4.8" ry="1.7" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3.2 4v7.2c0 1 2.1 1.8 4.8 1.8s4.8-.8 4.8-1.8V4M3.2 7.6c0 1 2.1 1.8 4.8 1.8s4.8-.8 4.8-1.8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>MySQL</span></li>
-                  <li><span class="tech-badge">TiDB Cloud</span></li>
-                </ul>
-              </section>
-              <section class="stack-group">
-                <p class="stack-label">Tools &amp; Deployment</p>
-                <ul>
-                  <li><span class="tech-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.2" cy="3.6" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="4.2" cy="12.4" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="11.8" cy="7" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4.2 5.1v5.8M5.6 4.2c1.8.2 4.4.8 4.7 2.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Git</span></li>
-                  <li><span class="tech-badge">GitHub</span></li>
-                  <li><span class="tech-badge">Render</span></li>
-                </ul>
-              </section>
-            </div>
-            <div class="feature-actions">
-              <a class="btn btn-primary" href="projects/onegov-ph/index.html">View Project</a>
-            </div>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
 
@@ -490,6 +406,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=2"></script>
+  <script src="js/script.js?v=16" defer></script>
 </body>
 </html>
