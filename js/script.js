@@ -1,5 +1,11 @@
 (function () {
   var motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var currentYear = String(new Date().getFullYear());
+
+  document.querySelectorAll("[data-current-year]").forEach(function (element) {
+    element.textContent = currentYear;
+  });
+
   var header = document.querySelector("[data-header]");
   var toggle = document.querySelector("[data-nav-toggle]");
   var nav = document.querySelector("[data-nav]");
@@ -161,6 +167,113 @@
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && certificateModal.open) closeModal();
     });
+  }
+
+  var githubPanel = document.querySelector("[data-github]");
+  if (githubPanel && "fetch" in window) {
+    var githubUser = "Iamtintinn";
+    var githubUserUrl = "https://api.github.com/users/" + githubUser;
+    var githubReposUrl = "https://api.github.com/users/" + githubUser + "/repos?sort=updated&per_page=6";
+    var githubStatus = githubPanel.querySelector("[data-github-status]");
+    var githubRepoList = githubPanel.querySelector("[data-github-repos-list]");
+
+    function setGithubText(selector, value) {
+      var target = githubPanel.querySelector(selector);
+      if (target && value !== undefined && value !== null) {
+        target.textContent = String(value);
+      }
+    }
+
+    function formatGithubDate(value) {
+      var date = new Date(value);
+      if (isNaN(date.getTime())) return "";
+      return date.toLocaleDateString(undefined, { month: "short", year: "numeric" });
+    }
+
+    function showGithubFallback() {
+      if (githubStatus) {
+        githubStatus.textContent = "GitHub data is temporarily unavailable. Visit my profile to explore recent repositories.";
+        githubStatus.classList.add("is-error");
+      }
+    }
+
+    function renderGithubRepos(repos) {
+      if (!githubRepoList) return;
+
+      githubRepoList.textContent = "";
+
+      var publicRepos = repos.filter(function (repo) {
+        return !repo.fork;
+      }).slice(0, 6);
+
+      if (!publicRepos.length) {
+        if (githubStatus) githubStatus.textContent = "No public repositories to display yet.";
+        return;
+      }
+
+      publicRepos.forEach(function (repo) {
+        var item = document.createElement("li");
+        item.className = "github-repo";
+
+        var heading = document.createElement("h3");
+        var link = document.createElement("a");
+        link.href = repo.html_url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = repo.name;
+        heading.appendChild(link);
+        item.appendChild(heading);
+
+        if (repo.description) {
+          var description = document.createElement("p");
+          description.textContent = repo.description;
+          item.appendChild(description);
+        }
+
+        var meta = document.createElement("p");
+        meta.className = "github-repo-meta";
+
+        [
+          repo.language,
+          repo.stargazers_count ? repo.stargazers_count + " stars" : "",
+          repo.updated_at ? "Updated " + formatGithubDate(repo.updated_at) : ""
+        ].forEach(function (label) {
+          if (!label) return;
+          var span = document.createElement("span");
+          span.textContent = label;
+          meta.appendChild(span);
+        });
+
+        item.appendChild(meta);
+        githubRepoList.appendChild(item);
+      });
+
+      if (githubStatus) githubStatus.textContent = "";
+    }
+
+    fetch(githubUserUrl, { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (response) {
+        if (!response.ok) throw new Error("GitHub user request failed");
+        return response.json();
+      })
+      .then(function (user) {
+        setGithubText("[data-github-repo-count]", user.public_repos);
+        setGithubText("[data-github-followers]", user.followers);
+        setGithubText("[data-github-following]", user.following);
+        setGithubText("[data-github-since]", user.created_at ? formatGithubDate(user.created_at) : "—");
+      })
+      .catch(function () {});
+
+    fetch(githubReposUrl, { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (response) {
+        if (!response.ok) throw new Error("GitHub repositories request failed");
+        return response.json();
+      })
+      .then(function (repos) {
+        if (!Array.isArray(repos)) throw new Error("Unexpected GitHub response");
+        renderGithubRepos(repos);
+      })
+      .catch(showGithubFallback);
   }
 
   var radialGallery = document.querySelector("[data-radial-gallery]");

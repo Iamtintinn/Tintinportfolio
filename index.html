@@ -3,15 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kristine Geranta is a web developer building functional applications with precise, quiet interfaces.">
+  <meta name="description" content="Kristine Geranta is a Web Developer building functional, user-centered web applications and information systems.">
+  <meta name="author" content="Kristine Geranta">
   <meta name="theme-color" content="#111214">
-  <title>Kristine Geranta — Web Developer</title>
+  <title>Kristine Geranta | Web Developer</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kristine Geranta Portfolio">
+  <meta property="og:title" content="Kristine Geranta | Web Developer">
+  <meta property="og:description" content="Web Developer building web applications, backend development, and database-driven systems. Based in the Philippines and open to web development opportunities.">
+  <meta property="og:image" content="assets/images/lgu-road-monitoring-day.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kristine Geranta | Web Developer">
+  <meta name="twitter:description" content="Web Developer building web applications, backend development, and database-driven systems. Based in the Philippines and open to web development opportunities.">
+  <meta name="twitter:image" content="assets/images/lgu-road-monitoring-day.png">
   <script>if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");try{if(localStorage.getItem("theme-choice")==="day"){document.documentElement.setAttribute("data-theme","day");var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.setAttribute("content","#ffffff");}else{document.documentElement.removeAttribute("data-theme");if(themeMeta)themeMeta.setAttribute("content","#111214");}}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=45">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111214'/%3E%3Crect x='7' y='7' width='18' height='18' rx='2' fill='none' stroke='%23A34D5E' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css?v=47">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111214'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-size='14' font-weight='700' fill='%23D7A8B0'%3EKG%3C/text%3E%3C/svg%3E">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -81,8 +91,13 @@
           <h1 class="visually-hidden">Good Ideas Deserve Good Execution.</h1>
 
           <div class="hero-info">
-            <p class="hero-label"><span class="code-id">// 01</span> Web developer / Creative problem solver</p>
-            <p class="lede">I’m an aspiring web developer passionate about creating functional, intuitive, and visually engaging applications. I enjoy exploring ideas, solving problems, and turning concepts into practical digital experiences.</p>
+            <p class="hero-label"><span class="code-id">// 01</span> Web Developer | Full-Stack Development</p>
+            <p class="hero-specialty">Building Web Applications | Backend Development | Database-Driven Systems</p>
+            <div class="hero-availability">
+              <span><span class="status-dot" aria-hidden="true"></span>Open to Web Development Opportunities</span>
+              <span>Based in the Philippines</span>
+            </div>
+            <p class="lede">I’m a Web Developer focused on building functional, user-centered web applications and information systems. I enjoy transforming ideas into practical digital solutions through thoughtful interface design, efficient backend development, and structured database management.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#projects">View My Projects</a>
               <a class="btn btn-ghost" href="documents/Kristine_Ann_Geranta_Updated_Resume_Spaced.pdf" download>Download Resume</a>
@@ -98,8 +113,8 @@
             </ul>
             <dl class="hero-meta">
               <div>
-                <dt>Focus</dt>
-                <dd>Functional Web Applications</dd>
+                <dt>Specialization</dt>
+                <dd>Full-Stack Web Development</dd>
               </div>
               <div>
                 <dt>Tech Stack</dt>
@@ -138,14 +153,15 @@
               <article class="project-card" data-radial-card>
                 <div class="project-card__inner">
                   <figure class="project-card__media">
-                    <img class="shot-night" src="assets/images/lgu-road-monitoring.png?v=4" alt="Road and Transportation Monitoring homepage" width="926" height="556">
-                    <img class="shot-day" src="assets/images/lgu-road-monitoring-day.png" alt="Road and Transportation Monitoring homepage" width="916" height="558">
+                    <img class="shot-night" src="assets/images/lgu-road-monitoring.png?v=4" loading="lazy" decoding="async" alt="Road and Transportation Monitoring homepage" width="926" height="556">
+                    <img class="shot-day" src="assets/images/lgu-road-monitoring-day.png" loading="lazy" decoding="async" alt="Road and Transportation Monitoring homepage" width="916" height="558">
                   </figure>
                   <div class="project-card__body">
                     <p class="mono-label">// PROJECT 01</p>
                     <h3>LGU Road &amp; Transportation Monitoring System</h3>
                     <p class="project-category">Transportation &amp; Infrastructure</p>
-                    <p class="project-card__desc">An interactive road and transportation monitoring platform that streamlines public reporting, project tracking, infrastructure management, and real-time road mapping.</p>
+                    <p class="project-card__desc">An interactive infrastructure and transportation monitoring platform designed to improve public reporting, road condition monitoring, infrastructure project tracking, and transportation management through interactive mapping and centralized information management.</p>
+                    <p class="project-card__stack">Leaflet · JavaScript · PHP · MySQL · TomTom Maps · ArcGIS · Gemini API</p>
                     <a class="btn btn-primary project-card__link" href="projects/road-monitoring/index.html">View Project</a>
                   </div>
                 </div>
@@ -154,13 +170,14 @@
               <article class="project-card" data-radial-card>
                 <div class="project-card__inner">
                   <figure class="project-card__media">
-                    <img src="assets/images/brew-and-bean.png" alt="Brew &amp; Bean coffee shop management and POS system dashboard" width="2560" height="1362">
+                    <img src="assets/images/brew-and-bean.png" loading="lazy" decoding="async" alt="Brew &amp; Bean coffee shop management and POS system dashboard" width="2560" height="1362">
                   </figure>
                   <div class="project-card__body">
                     <p class="mono-label">// PROJECT 02</p>
-                    <h3>Brew &amp; Bean – Coffee Shop Management &amp; POS System</h3>
+                    <h3>Brew &amp; Bean: Coffee Shop Management &amp; POS System</h3>
                     <p class="project-category">Business Management &amp; POS</p>
-                    <p class="project-card__desc">A web-based coffee shop management platform featuring a customer-facing website, integrated POS, QR ordering, kitchen queue management, inventory monitoring, and detailed sales reporting.</p>
+                    <p class="project-card__desc">A comprehensive web-based coffee shop management system that integrates daily business operations into one platform. Features include point-of-sale transactions, QR-based customer ordering, kitchen queue management, inventory monitoring, and detailed sales analytics.</p>
+                    <p class="project-card__stack">PHP · MySQL · JavaScript · HTML · CSS</p>
                     <a class="btn btn-primary project-card__link" href="projects/brew-and-bean/index.html">View Project</a>
                   </div>
                 </div>
@@ -169,13 +186,14 @@
               <article class="project-card" data-radial-card>
                 <div class="project-card__inner">
                   <figure class="project-card__media">
-                    <img src="assets/images/onegov.png" alt="OneGov PH government services application and tracking system" width="2554" height="1340">
+                    <img src="assets/images/onegov.png" loading="lazy" decoding="async" alt="OneGov PH government services application and tracking system" width="2554" height="1340">
                   </figure>
                   <div class="project-card__body">
                     <p class="mono-label">// PROJECT 03</p>
-                    <h3>OneGov PH – Government Document Application &amp; Tracking System</h3>
+                    <h3>OneGov PH: Government Document Application &amp; Tracking System</h3>
                     <p class="project-category">Government Services</p>
-                    <p class="project-card__desc">A centralized platform that streamlines citizen applications, document processing, payment workflows, and administrative tracking for government services.</p>
+                    <p class="project-card__desc">A centralized government services application and tracking platform designed to simplify citizen service requests through digital application workflows, document management, payment integration, and administrative processing.</p>
+                    <p class="project-card__stack">Python · Flask · MySQL · JavaScript · HTML · CSS</p>
                     <a class="btn btn-primary project-card__link" href="projects/onegov-ph/index.html">View Project</a>
                   </div>
                 </div>
@@ -195,25 +213,44 @@
       <div class="wrap">
         <header class="section-head">
           <p class="eyebrow"><span>// 03</span> skills</p>
-          <h2>Technologies &amp; Tools</h2>
-          <p class="section-intro">A collection of technologies I use to build functional, interactive, and data-driven web applications.</p>
+          <h2>Technical Expertise</h2>
+          <p class="section-intro">The languages, frameworks, tools, and integrations I use to build functional, full-stack web applications and information systems.</p>
         </header>
 
         <ul class="skill-groups">
           <li>
-            <p class="stack-label">Programming &amp; Development</p>
+            <p class="stack-label">Programming Languages</p>
             <ul>
-              <li><span class="tech-badge">PHP</span></li>
-              <li><span class="tech-badge">JavaScript</span></li>
-              <li><span class="tech-badge">Python</span></li>
-              <li><span class="tech-badge">HTML</span></li>
-              <li><span class="tech-badge">CSS</span></li>
+              <li><span class="tech-badge is-core">PHP</span></li>
+              <li><span class="tech-badge is-core">Python</span></li>
+              <li><span class="tech-badge is-core">JavaScript</span></li>
+            </ul>
+          </li>
+          <li>
+            <p class="stack-label">Frontend Development</p>
+            <ul>
+              <li><span class="tech-badge">HTML5</span></li>
+              <li><span class="tech-badge">CSS3</span></li>
+              <li><span class="tech-badge">Responsive Web Design</span></li>
+              <li><span class="tech-badge">UI Implementation</span></li>
+            </ul>
+          </li>
+          <li>
+            <p class="stack-label">Backend Development</p>
+            <ul>
+              <li><span class="tech-badge is-core">PHP</span></li>
+              <li><span class="tech-badge">Flask</span></li>
+              <li><span class="tech-badge">Server-Side Application Logic</span></li>
+              <li><span class="tech-badge">Session Management</span></li>
             </ul>
           </li>
           <li>
             <p class="stack-label">Database Management</p>
             <ul>
-              <li><span class="tech-badge">MySQL</span></li>
+              <li><span class="tech-badge is-core">MySQL</span></li>
+              <li><span class="tech-badge">TiDB Cloud</span></li>
+              <li><span class="tech-badge">Database Design &amp; Management</span></li>
+              <li><span class="tech-badge">CRUD Operations</span></li>
             </ul>
           </li>
           <li>
@@ -224,8 +261,64 @@
               <li><span class="tech-badge">Fork</span></li>
               <li><span class="tech-badge">XAMPP</span></li>
               <li><span class="tech-badge">Jira</span></li>
+              <li><span class="tech-badge">Visual Studio Code</span></li>
             </ul>
           </li>
+          <li>
+            <p class="stack-label">APIs &amp; Integrations</p>
+            <ul>
+              <li><span class="tech-badge">Leaflet</span></li>
+              <li><span class="tech-badge">TomTom Maps</span></li>
+              <li><span class="tech-badge">ArcGIS</span></li>
+              <li><span class="tech-badge">Google Gemini API</span></li>
+              <li><span class="tech-badge">QR-Based Ordering</span></li>
+              <li><span class="tech-badge">Payment Integration</span></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="skill-subhead">
+          <h3>My Development Process</h3>
+          <p>How requirements become working software</p>
+        </div>
+        <ol class="process-grid">
+          <li class="process-step">
+            <span>01</span>
+            <h4>Discover</h4>
+            <p>Understand the problem, the users, and the requirements before writing code.</p>
+          </li>
+          <li class="process-step">
+            <span>02</span>
+            <h4>Plan</h4>
+            <p>Define the structure, data flow, and interface direction for the build.</p>
+          </li>
+          <li class="process-step">
+            <span>03</span>
+            <h4>Build</h4>
+            <p>Develop the frontend, backend, and database layers as one connected system.</p>
+          </li>
+          <li class="process-step">
+            <span>04</span>
+            <h4>Test</h4>
+            <p>Validate workflows, fix issues, and refine usability across devices.</p>
+          </li>
+          <li class="process-step">
+            <span>05</span>
+            <h4>Deliver</h4>
+            <p>Deploy, document, and support ongoing improvements to the solution.</p>
+          </li>
+        </ol>
+
+        <div class="skill-subhead">
+          <h3>Currently Exploring</h3>
+          <p>Ongoing learning focus</p>
+        </div>
+        <ul class="tech-labels" aria-label="Currently exploring">
+          <li>Backend Development with PHP &amp; Flask</li>
+          <li>Third-Party API Integrations</li>
+          <li>Database Design &amp; Query Optimization</li>
+          <li>Interactive Map Interfaces</li>
+          <li>Responsive UI Patterns</li>
         </ul>
       </div>
     </section>
@@ -246,7 +339,7 @@
               <p class="experience-place">Office of Information Technology Services (ITS)</p>
               <p class="experience-place">Bestlink College of the Philippines</p>
             </div>
-            <span class="experience-hours">300 hours</span>
+            <span class="experience-hours">300 Hours Completed</span>
           </div>
 
           <dl class="experience-facts">
@@ -261,10 +354,36 @@
           </dl>
 
           <ul class="experience-list">
-            <li>Gained practical exposure to IT support operations within an academic institution.</li>
-            <li>Assisted with technical support activities involving computer systems, software, and common user concerns.</li>
-            <li>Developed workplace communication, problem-solving, and professional responsibility while supporting the department’s IT environment.</li>
+            <li>Completed 300 hours of practical training within the institution’s Information Technology Services department.</li>
+            <li>Assisted with technical support activities involving computer systems, software applications, and common hardware and software concerns.</li>
+            <li>Gained exposure to IT operations, troubleshooting procedures, and technical assistance in an academic environment.</li>
+            <li>Developed professional communication, problem-solving, teamwork, and workplace coordination skills.</li>
           </ul>
+
+          <div class="competency-grid">
+            <div class="competency-card">
+              <p class="stack-label">Technical Exposure</p>
+              <ul class="competency-list">
+                <li><span class="tech-badge">IT Support</span></li>
+                <li><span class="tech-badge">Troubleshooting</span></li>
+                <li><span class="tech-badge">Software Applications</span></li>
+                <li><span class="tech-badge">Hardware &amp; Software Concerns</span></li>
+                <li><span class="tech-badge">IT Operations</span></li>
+                <li><span class="tech-badge">Technical Assistance</span></li>
+              </ul>
+            </div>
+            <div class="competency-card">
+              <p class="stack-label">Professional Skills</p>
+              <ul class="competency-list">
+                <li><span class="tech-badge">Communication</span></li>
+                <li><span class="tech-badge">Problem-Solving</span></li>
+                <li><span class="tech-badge">Teamwork</span></li>
+                <li><span class="tech-badge">Workplace Coordination</span></li>
+                <li><span class="tech-badge">Adaptability</span></li>
+                <li><span class="tech-badge">Time Management</span></li>
+              </ul>
+            </div>
+          </div>
 
           <div class="feature-actions">
             <button class="btn btn-primary" type="button" data-certificate-preview data-title="Certificate of Work Completion" data-src="assets/certificates/OJT%20Certificate.jpg" data-alt="Certificate of Work Completion issued May 4, 2026" data-note="Issued May 4, 2026 · Bestlink College of the Philippines">View Certificate</button>
@@ -278,7 +397,7 @@
         <header class="section-head">
           <p class="eyebrow"><span>// 03b</span> certifications</p>
           <h2>Certifications &amp; Professional Development</h2>
-          <p class="section-intro">Courses, seminars, and research activities that supported my growth as a web developer.</p>
+          <p class="section-intro">A record of the courses, seminars, and research activities I have completed to strengthen my technical foundation and keep pace with modern web development.</p>
         </header>
 
         <ul class="certificate-grid">
@@ -287,6 +406,7 @@
               <img src="assets/certificates/Digital%20Transformation%20in%20Information%20Management%20Associate%20Course.JPG" alt="Digital Transformation in Information Management Associate Course certificate" width="2352" height="1608" loading="lazy">
             </figure>
             <div class="certificate-body">
+              <p class="certificate-category">Professional Development</p>
               <h3>Digital Transformation in Information Management Associate Course</h3>
               <p class="certificate-org">Singapore Institute of Multidisciplinary Professions</p>
               <p class="certificate-date">October 2, 2026</p>
@@ -299,6 +419,7 @@
               <img src="assets/certificates/wordpress-web-development.png" alt="WordPress Web Development for Beginners and Online Businesses certificate" width="1600" height="1131" loading="lazy">
             </figure>
             <div class="certificate-body">
+              <p class="certificate-category">Web Development</p>
               <h3>WordPress Web Development for Beginners &amp; Online Businesses</h3>
               <p class="certificate-org">CloudTech Online Tutorial Services</p>
               <p class="certificate-date">October 19, 2025</p>
@@ -311,6 +432,7 @@
               <img src="assets/certificates/specific%20research%20seminar.JPG" alt="3rd Year Program-Specific Research Seminar 2025 certificate" width="1764" height="1264" loading="lazy">
             </figure>
             <div class="certificate-body">
+              <p class="certificate-category">Research &amp; Academic Development</p>
               <h3>3rd Year Program-Specific Research Seminar 2025</h3>
               <p class="certificate-description">“Starting the Research Journey: Building the Foundation for Academic and Social Impact”</p>
               <p class="certificate-org">Bestlink College of the Philippines – Center for Research and Development</p>
@@ -324,6 +446,7 @@
               <img src="assets/certificates/Research%20Forum%202025.JPG" alt="Research Forum 2025 certificate" width="1824" height="1316" loading="lazy">
             </figure>
             <div class="certificate-body">
+              <p class="certificate-category">Research &amp; Academic Development</p>
               <h3>Research Forum 2025</h3>
               <p class="certificate-description">“Empowering the Future through Research: Local Solutions for Global Challenges”</p>
               <p class="certificate-org">Bestlink College of the Philippines – Center for Research and Development</p>
@@ -335,6 +458,42 @@
       </div>
     </section>
 
+    <section class="section" id="github" data-reveal>
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span>// 03c</span> github</p>
+          <h2>GitHub Activity</h2>
+          <p class="section-intro">A live snapshot of the public repositories and recent work I am building on GitHub.</p>
+        </header>
+
+        <div class="github-panel" data-github>
+          <dl class="github-stats">
+            <div>
+              <dt>Public Repositories</dt>
+              <dd data-github-repo-count>—</dd>
+            </div>
+            <div>
+              <dt>Followers</dt>
+              <dd data-github-followers>—</dd>
+            </div>
+            <div>
+              <dt>Following</dt>
+              <dd data-github-following>—</dd>
+            </div>
+            <div>
+              <dt>Member Since</dt>
+              <dd data-github-since>—</dd>
+            </div>
+          </dl>
+          <p class="github-status" data-github-status aria-live="polite">Loading recent repositories…</p>
+          <ul class="github-repos" data-github-repos-list aria-label="Recent GitHub repositories"></ul>
+          <div class="feature-actions">
+            <a class="btn btn-ghost" href="https://github.com/Iamtintinn" target="_blank" rel="noopener noreferrer">View GitHub Profile</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="band" id="about" data-reveal>
       <div class="wrap about-grid">
         <header class="section-head">
@@ -342,7 +501,10 @@
           <h2>Kristine Geranta</h2>
         </header>
         <div class="about-copy">
-          <p>Curious by nature, driven by creativity, and motivated by the challenge of building something that works and makes a difference.</p>
+          <blockquote class="about-highlight">I build systems that turn complex processes into clear, usable workflows.</blockquote>
+          <p>I’m a Web Developer who enjoys building practical digital solutions that address real-world needs. My experience includes developing web-based information systems, management platforms, and applications that integrate user interfaces, backend functionality, and database management.</p>
+          <p>I enjoy working across different areas of development, from designing intuitive interfaces to implementing application logic and organizing structured data. Through my projects, I continue to explore technologies, improve my problem-solving skills, and create applications that prioritize functionality, usability, and efficiency.</p>
+          <p>I believe good development goes beyond writing code. It’s about understanding problems, building meaningful solutions, and continuously improving the way people interact with technology.</p>
           <dl class="about-facts">
             <div>
               <dt>Name</dt>
@@ -350,7 +512,7 @@
             </div>
             <div>
               <dt>Role</dt>
-              <dd>Web developer</dd>
+              <dd>Web Developer</dd>
             </div>
             <div>
               <dt>Code</dt>
@@ -365,13 +527,15 @@
       <div class="wrap contact-grid">
         <div>
           <p class="eyebrow"><span>// 05</span> contact</p>
-          <h2>Get in touch.</h2>
+          <h2>Let’s Build Something Meaningful.</h2>
         </div>
         <div class="contact-copy">
+          <p class="contact-intro">Have a project in mind, an opportunity to discuss, or simply want to connect? I’d be happy to hear from you.</p>
           <p><a class="contact-email" href="mailto:gerantakristineann0627@gmail.com">gerantakristineann0627@gmail.com</a></p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="mailto:gerantakristineann0627@gmail.com">Email</a>
             <a class="btn btn-ghost" href="https://github.com/Iamtintinn" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/geranta-kristine-ann-13b3a044b/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
             <a class="btn btn-ghost" href="documents/Kristine_Ann_Geranta_Updated_Resume_Spaced.pdf" download>Download Resume</a>
           </div>
         </div>
@@ -400,12 +564,12 @@
 
   <footer class="site-footer">
     <div class="wrap footer-bar">
-      <p>Geranta</p>
-      <p>Web developer · 2026</p>
+      <p>© <span data-current-year>2026</span> Geranta</p>
+      <p>Web developer</p>
       <a href="#top">Back to top</a>
     </div>
   </footer>
 
-  <script src="js/script.js?v=16" defer></script>
+  <script src="js/script.js?v=17" defer></script>
 </body>
 </html>
