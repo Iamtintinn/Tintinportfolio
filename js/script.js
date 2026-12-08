@@ -10,6 +10,24 @@
   var toggle = document.querySelector("[data-nav-toggle]");
   var nav = document.querySelector("[data-nav]");
 
+  function syncHeaderHeight() {
+    if (!header) return;
+    var height = header.getBoundingClientRect().height;
+    if (height > 0) {
+      document.documentElement.style.setProperty("--header", height + "px");
+    }
+  }
+
+  syncHeaderHeight();
+  window.addEventListener("resize", syncHeaderHeight, { passive: true });
+  window.addEventListener("orientationchange", syncHeaderHeight);
+  if (header && "ResizeObserver" in window) {
+    new ResizeObserver(syncHeaderHeight).observe(header);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncHeaderHeight);
+  }
+
   function onScroll() {
     if (!header) return;
     header.classList.toggle("is-scrolled", window.scrollY > 8);
