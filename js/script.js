@@ -126,6 +126,8 @@
     var modalTitle = document.getElementById("certificate-modal-title");
     var modalNote = document.getElementById("certificate-modal-note");
     var lastTrigger = null;
+    var certificateCards = Array.prototype.slice.call(document.querySelectorAll("[data-cert-card]"));
+    var currentCertIndex = -1;
 
     function closeModal() {
       if (typeof certificateModal.close === "function") certificateModal.close();
@@ -136,18 +138,44 @@
       }
     }
 
+    function openModalAtIndex(index) {
+      if (index < 0 || index >= certificateCards.length) return;
+      var card = certificateCards[index];
+      currentCertIndex = index;
+      lastTrigger = card;
+      if (modalImage) {
+        modalImage.src = card.getAttribute("data-src");
+        modalImage.alt = card.getAttribute("data-alt") || "Certificate preview";
+      }
+      if (modalTitle) modalTitle.textContent = card.getAttribute("data-title") || "Certificate preview";
+      if (modalNote) modalNote.textContent = card.getAttribute("data-note") || "";
+      document.body.classList.add("modal-open");
+      if (typeof certificateModal.showModal === "function") certificateModal.showModal();
+      else certificateModal.setAttribute("open", "");
+    }
+
+    function openModalForTrigger(trigger) {
+      var index = certificateCards.indexOf(trigger);
+      if (index !== -1) {
+        openModalAtIndex(index);
+      }
+    }
+
+    function showPrev() {
+      var nextIndex = currentCertIndex - 1;
+      if (nextIndex < 0) nextIndex = certificateCards.length - 1;
+      openModalAtIndex(nextIndex);
+    }
+
+    function showNext() {
+      var nextIndex = currentCertIndex + 1;
+      if (nextIndex >= certificateCards.length) nextIndex = 0;
+      openModalAtIndex(nextIndex);
+    }
+
     document.querySelectorAll("[data-certificate-preview]").forEach(function (trigger) {
       trigger.addEventListener("click", function () {
-        lastTrigger = trigger;
-        if (modalImage) {
-          modalImage.src = trigger.getAttribute("data-src");
-          modalImage.alt = trigger.getAttribute("data-alt") || "Certificate preview";
-        }
-        if (modalTitle) modalTitle.textContent = trigger.getAttribute("data-title") || "Certificate preview";
-        if (modalNote) modalNote.textContent = trigger.getAttribute("data-note") || "";
-        document.body.classList.add("modal-open");
-        if (typeof certificateModal.showModal === "function") certificateModal.showModal();
-        else certificateModal.setAttribute("open", "");
+        openModalForTrigger(trigger);
       });
     });
 
@@ -155,17 +183,30 @@
       button.addEventListener("click", closeModal);
     });
 
+    var navPrev = certificateModal.querySelector("[data-cert-nav-prev]");
+    var navNext = certificateModal.querySelector("[data-cert-nav-next]");
+    if (navPrev) navPrev.addEventListener("click", showPrev);
+    if (navNext) navNext.addEventListener("click", showNext);
+
     certificateModal.addEventListener("click", function (event) {
       if (event.target === certificateModal) closeModal();
     });
 
     certificateModal.addEventListener("close", function () {
       document.body.classList.remove("modal-open");
+      currentCertIndex = -1;
       if (lastTrigger) lastTrigger.focus();
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && certificateModal.open) closeModal();
+      if (!certificateModal.open) return;
+      if (event.key === "Escape") {
+        closeModal();
+      } else if (event.key === "ArrowLeft") {
+        showPrev();
+      } else if (event.key === "ArrowRight") {
+        showNext();
+      }
     });
   }
 
@@ -186,8 +227,8 @@
     var certDetailView = certWheel.querySelector("[data-cert-detail-view]");
 
     if (certStage && certWheelInner && certCards.length) {
-      var CERT_CARD_H = 0.38;
-      var CERT_CARD_MAX_W = 0.34;
+      var CERT_CARD_H = 0.52;
+      var CERT_CARD_MAX_W = 0.40;
       var CERT_CARD_RATIO = 1.45;
       var CERT_STEP = 40;
       var CERT_DRUM = 2.22;
