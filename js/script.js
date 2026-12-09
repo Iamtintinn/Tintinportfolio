@@ -174,6 +174,10 @@
 
     function openModalForTrigger(trigger) {
       var index = certificateCards.indexOf(trigger);
+      if (index === -1) {
+        var front = document.querySelector("[data-cert-card].is-front");
+        index = front ? certificateCards.indexOf(front) : 0;
+      }
       if (index !== -1) {
         openModalAtIndex(index);
       }
