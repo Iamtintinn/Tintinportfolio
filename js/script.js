@@ -887,5 +887,213 @@
       });
     }
   }
+
+  var greetWord = document.querySelector("[data-greet]");
+  if (greetWord) {
+    var greetings = ["Hello", "Kumusta", "你好", "Hola"];
+    var greetIndex = 0;
+
+    if (motionOk && greetings.length > 1) {
+      window.setInterval(function () {
+        greetIndex = (greetIndex + 1) % greetings.length;
+        greetWord.textContent = greetings[greetIndex];
+        greetWord.classList.remove("is-in");
+        void greetWord.offsetWidth;
+        greetWord.classList.add("is-in");
+      }, 2200);
+    }
+  }
+
+  var lanyardWrap = document.querySelector("[data-lanyard-wrap]");
+  var lanyard = document.querySelector("[data-lanyard]");
+  var lanyardCard = document.querySelector("[data-lanyard-card]");
+  var lanyardClip = document.querySelector("[data-lanyard-clip]");
+  var lanyardRope = document.querySelector("[data-rope]");
+  var lanyardQuery = window.matchMedia("(min-width: 1024px)");
+
+  if (lanyardWrap && lanyard && lanyardCard && lanyardClip && lanyardRope) {
+    var lanyardState = {
+      x: 0, y: 0, angle: 0,
+      vx: 0, vy: 0, vAngle: 0, moveTime: 0,
+      mode: "idle", phase: 0, last: 0, raf: 0, dragging: false, pointerId: null
+    };
+
+    var lanyardGeom = { cx: 0, pad: 0 };
+
+    var drawLanyardRope = function () {
+      if (!lanyardGeom.cx) return;
+      var rad = (lanyardState.angle * Math.PI) / 180;
+      var sx = lanyardGeom.cx;
+      var sy = 0;
+      var ex = lanyardGeom.cx + lanyardState.x - lanyardGeom.pad * Math.sin(rad);
+      var ey = lanyardState.y + lanyardGeom.pad * Math.cos(rad);
+      var dist = Math.hypot(ex - sx, ey - sy);
+      var sag = Math.min(dist * 0.06, 14);
+      var mx = (sx + ex) / 2;
+      var my = (sy + ey) / 2 + sag;
+      lanyardRope.setAttribute(
+        "d",
+        "M " + sx.toFixed(2) + " " + sy.toFixed(2) +
+          " Q " + mx.toFixed(2) + " " + my.toFixed(2) +
+          " " + ex.toFixed(2) + " " + ey.toFixed(2)
+      );
+    };
+
+    var measureLanyardRope = function () {
+      var prev = lanyard.style.transform;
+      lanyard.style.transform = "none";
+      var wrapRect = lanyardWrap.getBoundingClientRect();
+      var clipRect = lanyardClip.getBoundingClientRect();
+      if (wrapRect.width && clipRect.width) {
+        lanyardGeom.cx = wrapRect.width / 2;
+        lanyardGeom.pad = clipRect.top - wrapRect.top + Math.min(clipRect.height * 0.26, 24);
+      }
+      lanyard.style.transform = prev;
+      drawLanyardRope();
+    };
+
+    if (!motionOk) {
+      measureLanyardRope();
+      window.addEventListener("resize", measureLanyardRope);
+    } else {
+
+    var applyLanyard = function () {
+      lanyard.style.transform =
+        "translate(" + lanyardState.x.toFixed(2) + "px," + lanyardState.y.toFixed(2) + "px) rotate(" +
+        lanyardState.angle.toFixed(3) + "deg)";
+      drawLanyardRope();
+    };
+
+    var tickLanyard = function (now) {
+      var dt = lanyardState.last ? Math.min((now - lanyardState.last) / 1000, 0.05) : 0.016;
+      lanyardState.last = now;
+
+      if (lanyardState.mode === "spring") {
+        var k = 100;
+        var c = 9;
+        lanyardState.vx += (-k * lanyardState.x - c * lanyardState.vx) * dt;
+        lanyardState.vy += (-k * lanyardState.y - c * lanyardState.vy) * dt;
+        lanyardState.vAngle += (-k * lanyardState.angle - c * lanyardState.vAngle) * dt;
+        lanyardState.x += lanyardState.vx * dt;
+        lanyardState.y += lanyardState.vy * dt;
+        lanyardState.angle += lanyardState.vAngle * dt;
+
+        if (
+          Math.abs(lanyardState.x) < 0.3 && Math.abs(lanyardState.y) < 0.3 &&
+          Math.abs(lanyardState.angle) < 0.06 &&
+          Math.abs(lanyardState.vx) < 0.6 && Math.abs(lanyardState.vy) < 0.6 &&
+          Math.abs(lanyardState.vAngle) < 0.6
+        ) {
+          lanyardState.x = 0;
+          lanyardState.y = 0;
+          lanyardState.angle = 0;
+          lanyardState.vx = 0;
+          lanyardState.vy = 0;
+          lanyardState.vAngle = 0;
+          lanyardState.mode = "idle";
+          lanyardState.phase = 0;
+        }
+      } else if (lanyardState.mode === "idle") {
+        lanyardState.phase += dt * 1.1;
+        lanyardState.angle = Math.sin(lanyardState.phase) * 3;
+      }
+
+      applyLanyard();
+      lanyardState.raf = window.requestAnimationFrame(tickLanyard);
+    };
+
+    var dragStartX = 0;
+    var dragStartY = 0;
+    var dragBaseX = 0;
+    var dragBaseY = 0;
+
+    var onLanyardDown = function (event) {
+      if (!lanyardQuery.matches || event.button > 0) return;
+      lanyardState.pointerId = event.pointerId;
+      lanyardState.dragging = true;
+      lanyardState.mode = "drag";
+      lanyardState.vx = 0;
+      lanyardState.vy = 0;
+      lanyardState.vAngle = 0;
+      lanyardState.moveTime = 0;
+      dragBaseX = lanyardState.x;
+      dragBaseY = lanyardState.y;
+      dragStartX = event.clientX;
+      dragStartY = event.clientY;
+      lanyardCard.classList.add("is-dragging");
+      try {
+        lanyardCard.setPointerCapture(event.pointerId);
+      } catch (err) {}
+      event.preventDefault();
+    };
+
+    var onLanyardMove = function (event) {
+      if (!lanyardState.dragging || event.pointerId !== lanyardState.pointerId) return;
+      var now = performance.now();
+      var dx = event.clientX - dragStartX;
+      var dy = event.clientY - dragStartY;
+      var maxStretch = Math.min(window.innerWidth * 0.7, 900);
+      var stretch = Math.hypot(dx, dy);
+      if (stretch > maxStretch) {
+        var scale = maxStretch / stretch;
+        dx *= scale;
+        dy *= scale;
+      }
+
+      var nx = dragBaseX + dx;
+      var ny = dragBaseY + dy;
+      var ropeLen = Math.max(lanyardWrap.offsetHeight * 0.5, 200);
+      var nextAngle = Math.atan2(nx, ropeLen) * (180 / Math.PI);
+      nextAngle = Math.max(-55, Math.min(55, nextAngle));
+
+      var dtm = lanyardState.moveTime ? (now - lanyardState.moveTime) / 1000 : 0;
+      if (dtm > 0.001 && dtm < 0.09) {
+        lanyardState.vx = (nx - lanyardState.x) / dtm;
+        lanyardState.vy = (ny - lanyardState.y) / dtm;
+        lanyardState.vAngle = (nextAngle - lanyardState.angle) / dtm;
+        lanyardState.vx = Math.max(-2600, Math.min(2600, lanyardState.vx));
+        lanyardState.vy = Math.max(-2600, Math.min(2600, lanyardState.vy));
+        lanyardState.vAngle = Math.max(-900, Math.min(900, lanyardState.vAngle));
+      }
+      lanyardState.moveTime = now;
+
+      lanyardState.x = nx;
+      lanyardState.y = ny;
+      lanyardState.angle = nextAngle;
+      event.preventDefault();
+    };
+
+    var onLanyardUp = function (event) {
+      if (!lanyardState.dragging) return;
+      if (event.pointerId !== lanyardState.pointerId && event.type !== "pointercancel") return;
+      lanyardState.dragging = false;
+      lanyardState.pointerId = null;
+      if (!lanyardState.moveTime || performance.now() - lanyardState.moveTime > 120) {
+        lanyardState.vx = 0;
+        lanyardState.vy = 0;
+        lanyardState.vAngle = 0;
+      }
+      lanyardState.mode = "spring";
+      lanyardCard.classList.remove("is-dragging");
+      try {
+        lanyardCard.releasePointerCapture(event.pointerId);
+      } catch (err) {}
+    };
+
+    lanyardCard.addEventListener("pointerdown", onLanyardDown);
+    lanyardCard.addEventListener("pointermove", onLanyardMove);
+    lanyardCard.addEventListener("pointerup", onLanyardUp);
+    lanyardCard.addEventListener("pointercancel", onLanyardUp);
+    window.addEventListener("resize", measureLanyardRope);
+    window.addEventListener("load", measureLanyardRope);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(measureLanyardRope);
+    }
+
+    measureLanyardRope();
+    applyLanyard();
+    lanyardState.raf = window.requestAnimationFrame(tickLanyard);
+    }
+  }
 })();
 
