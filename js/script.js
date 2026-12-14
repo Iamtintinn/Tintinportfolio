@@ -918,7 +918,7 @@
       mode: "idle", phase: 0, last: 0, raf: 0, dragging: false, pointerId: null
     };
 
-    var lanyardGeom = { cx: 0, pad: 0 };
+    var lanyardGeom = { cx: 0, pad: 0, ropeLen: 200 };
 
     var drawLanyardRope = function () {
       if (!lanyardGeom.cx) return;
@@ -947,6 +947,7 @@
       if (wrapRect.width && clipRect.width) {
         lanyardGeom.cx = wrapRect.width / 2;
         lanyardGeom.pad = clipRect.top - wrapRect.top + Math.min(clipRect.height * 0.26, 24);
+        lanyardGeom.ropeLen = Math.max(lanyardWrap.offsetHeight * 0.5, 200);
       }
       lanyard.style.transform = prev;
       drawLanyardRope();
@@ -965,18 +966,24 @@
     };
 
     var tickLanyard = function (now) {
-      var dt = lanyardState.last ? Math.min((now - lanyardState.last) / 1000, 0.05) : 0.016;
+      var elapsed = lanyardState.last ? Math.min((now - lanyardState.last) / 1000, 0.12) : 0.016;
       lanyardState.last = now;
 
       if (lanyardState.mode === "spring") {
         var k = 100;
         var c = 9;
-        lanyardState.vx += (-k * lanyardState.x - c * lanyardState.vx) * dt;
-        lanyardState.vy += (-k * lanyardState.y - c * lanyardState.vy) * dt;
-        lanyardState.vAngle += (-k * lanyardState.angle - c * lanyardState.vAngle) * dt;
-        lanyardState.x += lanyardState.vx * dt;
-        lanyardState.y += lanyardState.vy * dt;
-        lanyardState.angle += lanyardState.vAngle * dt;
+        var remaining = elapsed;
+        var step = 1 / 120;
+        while (remaining > 0) {
+          var h = Math.min(step, remaining);
+          lanyardState.vx += (-k * lanyardState.x - c * lanyardState.vx) * h;
+          lanyardState.vy += (-k * lanyardState.y - c * lanyardState.vy) * h;
+          lanyardState.vAngle += (-k * lanyardState.angle - c * lanyardState.vAngle) * h;
+          lanyardState.x += lanyardState.vx * h;
+          lanyardState.y += lanyardState.vy * h;
+          lanyardState.angle += lanyardState.vAngle * h;
+          remaining -= h;
+        }
 
         if (
           Math.abs(lanyardState.x) < 0.3 && Math.abs(lanyardState.y) < 0.3 &&
@@ -994,7 +1001,7 @@
           lanyardState.phase = 0;
         }
       } else if (lanyardState.mode === "idle") {
-        lanyardState.phase += dt * 1.1;
+        lanyardState.phase += Math.min(elapsed, 0.05) * 1.1;
         lanyardState.angle = Math.sin(lanyardState.phase) * 3;
       }
 
@@ -1042,7 +1049,7 @@
 
       var nx = dragBaseX + dx;
       var ny = dragBaseY + dy;
-      var ropeLen = Math.max(lanyardWrap.offsetHeight * 0.5, 200);
+      var ropeLen = lanyardGeom.ropeLen;
       var nextAngle = Math.atan2(nx, ropeLen) * (180 / Math.PI);
       nextAngle = Math.max(-55, Math.min(55, nextAngle));
 
@@ -1063,9 +1070,8 @@
       event.preventDefault();
     };
 
-    var onLanyardUp = function (event) {
+    var endLanyardDrag = function () {
       if (!lanyardState.dragging) return;
-      if (event.pointerId !== lanyardState.pointerId && event.type !== "pointercancel") return;
       lanyardState.dragging = false;
       lanyardState.pointerId = null;
       if (!lanyardState.moveTime || performance.now() - lanyardState.moveTime > 120) {
@@ -1075,15 +1081,32 @@
       }
       lanyardState.mode = "spring";
       lanyardCard.classList.remove("is-dragging");
+    };
+
+    var onLanyardUp = function (event) {
+      if (!lanyardState.dragging || event.pointerId !== lanyardState.pointerId) return;
+      var pointerId = lanyardState.pointerId;
+      endLanyardDrag();
       try {
-        lanyardCard.releasePointerCapture(event.pointerId);
+        lanyardCard.releasePointerCapture(pointerId);
       } catch (err) {}
     };
 
+    var onLanyardLostCapture = function (event) {
+      if (!lanyardState.dragging || event.pointerId !== lanyardState.pointerId) return;
+      endLanyardDrag();
+    };
+
+    var onLanyardBlur = function () {
+      endLanyardDrag();
+    };
+
     lanyardCard.addEventListener("pointerdown", onLanyardDown);
-    lanyardCard.addEventListener("pointermove", onLanyardMove);
-    lanyardCard.addEventListener("pointerup", onLanyardUp);
-    lanyardCard.addEventListener("pointercancel", onLanyardUp);
+    lanyardCard.addEventListener("lostpointercapture", onLanyardLostCapture);
+    window.addEventListener("pointermove", onLanyardMove, { passive: false });
+    window.addEventListener("pointerup", onLanyardUp);
+    window.addEventListener("pointercancel", onLanyardUp);
+    window.addEventListener("blur", onLanyardBlur);
     window.addEventListener("resize", measureLanyardRope);
     window.addEventListener("load", measureLanyardRope);
     if (document.fonts && document.fonts.ready) {
