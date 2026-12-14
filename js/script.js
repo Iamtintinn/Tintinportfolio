@@ -1095,5 +1095,272 @@
     lanyardState.raf = window.requestAnimationFrame(tickLanyard);
     }
   }
+
+  var lcGrid = document.querySelector("[data-lc-grid]");
+  if (lcGrid) {
+    var lcCards = Array.prototype.slice.call(lcGrid.querySelectorAll("[data-lc-card]"));
+    var lcOverlay = document.querySelector("[data-lc-overlay]");
+    var lcBackdrop = document.querySelector("[data-lc-backdrop]");
+    var lcDialog = document.querySelector("[data-lc-dialog]");
+    var lcCloseBtn = document.querySelector("[data-lc-close]");
+    var lcImg = document.querySelector("[data-lc-dialog-img]");
+    var lcIndexEl = document.querySelector("[data-lc-dialog-index]");
+    var lcTitleEl = document.querySelector("[data-lc-dialog-title]");
+    var lcCategoryEl = document.querySelector("[data-lc-dialog-category]");
+    var lcDescEl = document.querySelector("[data-lc-dialog-desc]");
+    var lcStackEl = document.querySelector("[data-lc-dialog-stack]");
+    var lcLinkEl = document.querySelector("[data-lc-dialog-link]");
+    var lcRepoEl = document.querySelector("[data-lc-dialog-repo]");
+
+    if (lcOverlay && lcDialog && lcCards.length) {
+      var lcOpen = false;
+      var lcSourceCard = null;
+      var lcSourceRect = null;
+      var lcFinal = null;
+      var lcDialogAnim = null;
+      var lcBackdropAnim = null;
+
+      var lcSpringAt = function (t, bounce, duration) {
+        var zeta = 1 - Math.min(Math.max(bounce, 0), 0.9);
+        var w = (2 * Math.PI) / Math.max(duration, 0.05);
+        if (zeta >= 1) return 1 - Math.exp(-w * t) * (1 + w * t);
+        var wd = w * Math.sqrt(1 - zeta * zeta);
+        return 1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + ((zeta * w) / wd) * Math.sin(wd * t));
+      };
+
+      var lcSpringEasing = function (bounce, duration, samples) {
+        var zeta = 1 - Math.min(Math.max(bounce, 0), 0.9);
+        var w = (2 * Math.PI) / Math.max(duration, 0.05);
+        var T = Math.log(1000) / (zeta * w);
+        var pts = [];
+        for (var k = 0; k <= samples; k++) {
+          var v = k === samples ? 1 : lcSpringAt((k / samples) * T, bounce, duration);
+          pts.push(+v.toFixed(4) + "");
+        }
+        return "linear(" + pts.join(", ") + ")";
+      };
+
+      var lcEase = window.CSS && CSS.supports && CSS.supports("transition-timing-function", "linear(0, 1)")
+        ? lcSpringEasing(0.05, 0.5, 48)
+        : "cubic-bezier(0.22, 1, 0.36, 1)";
+      var lcDuration = 500;
+      var lcCloseDuration = 450;
+
+      var lcIsDay = function () {
+        return document.documentElement.getAttribute("data-theme") === "day";
+      };
+
+      var lcPopulate = function (card) {
+        var title = card.getAttribute("data-lc-title") || "";
+        var img = card.getAttribute("data-lc-img") || "";
+        if (lcIsDay() && card.getAttribute("data-lc-img-day")) img = card.getAttribute("data-lc-img-day");
+        if (lcIndexEl) lcIndexEl.textContent = "// PROJECT " + (card.getAttribute("data-lc-index") || "");
+        if (lcTitleEl) lcTitleEl.textContent = title;
+        if (lcCategoryEl) lcCategoryEl.textContent = card.getAttribute("data-lc-category") || "";
+        if (lcDescEl) lcDescEl.textContent = card.getAttribute("data-lc-desc") || "";
+        if (lcStackEl) lcStackEl.textContent = card.getAttribute("data-lc-stack") || "";
+        if (lcLinkEl) lcLinkEl.setAttribute("href", card.getAttribute("data-lc-href") || "#");
+        if (lcRepoEl) lcRepoEl.setAttribute("href", card.getAttribute("data-lc-repo") || "#");
+        if (lcImg) {
+          lcImg.setAttribute("src", img);
+          lcImg.setAttribute("alt", title);
+        }
+      };
+
+      var lcGetFocusable = function () {
+        return Array.prototype.slice
+          .call(lcDialog.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+          .filter(function (el) {
+            return el.offsetParent !== null;
+          });
+      };
+
+      var lcOnKeydown = function (event) {
+        if (!lcOpen) return;
+        if (event.key === "Escape") {
+          event.preventDefault();
+          lcCloseDialog();
+          return;
+        }
+        if (event.key === "Tab") {
+          var focusable = lcGetFocusable();
+          if (!focusable.length) {
+            event.preventDefault();
+            lcDialog.focus();
+            return;
+          }
+          var first = focusable[0];
+          var last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      };
+
+      var lcOpenDialog = function (card) {
+        if (lcOpen) return;
+        lcOpen = true;
+        lcSourceCard = card;
+        lcPopulate(card);
+
+        if (lcDialogAnim) {
+          try { lcDialogAnim.cancel(); } catch (err) {}
+        }
+        if (lcBackdropAnim) {
+          try { lcBackdropAnim.cancel(); } catch (err) {}
+        }
+
+        document.body.classList.add("lc-locked");
+        lcOverlay.hidden = false;
+
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        var w = Math.min(920, Math.round(vw * 0.92));
+        lcDialog.style.width = w + "px";
+        lcDialog.style.height = "auto";
+        lcDialog.style.maxHeight = Math.round(vh * 0.9) + "px";
+        lcDialog.style.left = Math.round((vw - w) / 2) + "px";
+        lcDialog.style.top = "0px";
+        lcDialog.style.transform = "none";
+
+        var natural = lcDialog.getBoundingClientRect().height;
+        var h = Math.min(natural || Math.round(vh * 0.8), Math.round(vh * 0.9));
+        var left = Math.round((vw - w) / 2);
+        var top = Math.max(0, Math.round((vh - h) / 2));
+        lcDialog.style.height = h + "px";
+        lcDialog.style.left = left + "px";
+        lcDialog.style.top = top + "px";
+
+        var cardRect = card.getBoundingClientRect();
+        lcSourceRect = cardRect;
+        lcFinal = { left: left, top: top, width: w, height: h };
+
+        if (lcBackdrop) {
+          lcBackdrop.style.opacity = "1";
+          if (motionOk) {
+            lcBackdropAnim = lcBackdrop.animate(
+              [{ opacity: 0 }, { opacity: 1 }],
+              { duration: lcDuration, easing: lcEase, fill: "both" }
+            );
+          }
+        }
+
+        if (motionOk) {
+          var sx = cardRect.width / w;
+          var sy = cardRect.height / h;
+          var tx = cardRect.left - left;
+          var ty = cardRect.top - top;
+          lcDialog.style.transformOrigin = "top left";
+          lcDialogAnim = lcDialog.animate(
+            [
+              { transform: "translate(" + tx + "px," + ty + "px) scale(" + sx + "," + sy + ")", borderRadius: "18px" },
+              { transform: "none", borderRadius: "24px" }
+            ],
+            { duration: lcDuration, easing: lcEase, fill: "both" }
+          );
+          lcDialogAnim.onfinish = function () {
+            lcDialog.style.transform = "none";
+          };
+        } else {
+          lcDialog.style.transform = "none";
+        }
+
+        document.addEventListener("keydown", lcOnKeydown);
+        if (lcCloseBtn) lcCloseBtn.focus();
+      };
+
+      var lcCloseDialog = function () {
+        if (!lcOpen) return;
+        lcOpen = false;
+        document.removeEventListener("keydown", lcOnKeydown);
+
+        var cardRect = lcSourceCard && lcSourceCard.isConnected ? lcSourceCard.getBoundingClientRect() : lcSourceRect;
+        var finalRect = lcFinal || lcDialog.getBoundingClientRect();
+
+        var finish = function () {
+          lcOverlay.hidden = true;
+          lcDialog.style.transform = "none";
+          lcDialog.style.height = "";
+          lcDialog.style.maxHeight = "";
+          if (lcBackdrop) lcBackdrop.style.opacity = "0";
+          document.body.classList.remove("lc-locked");
+          if (lcSourceCard) {
+            try { lcSourceCard.focus(); } catch (err) {}
+          }
+          lcSourceCard = null;
+          lcSourceRect = null;
+          lcFinal = null;
+        };
+
+        if (!motionOk || !cardRect) {
+          if (lcDialogAnim) { try { lcDialogAnim.cancel(); } catch (err) {} }
+          if (lcBackdropAnim) { try { lcBackdropAnim.cancel(); } catch (err) {} }
+          finish();
+          return;
+        }
+
+        if (lcDialogAnim) { try { lcDialogAnim.cancel(); } catch (err) {} }
+        if (lcBackdropAnim) { try { lcBackdropAnim.cancel(); } catch (err) {} }
+
+        var sx = cardRect.width / finalRect.width;
+        var sy = cardRect.height / finalRect.height;
+        var tx = cardRect.left - finalRect.left;
+        var ty = cardRect.top - finalRect.top;
+
+        lcDialog.style.transform = "none";
+        lcDialog.style.transformOrigin = "top left";
+        lcDialogAnim = lcDialog.animate(
+          [
+            { transform: "none", borderRadius: "24px" },
+            { transform: "translate(" + tx + "px," + ty + "px) scale(" + sx + "," + sy + ")", borderRadius: "18px" }
+          ],
+          { duration: lcCloseDuration, easing: lcEase, fill: "both" }
+        );
+        lcDialogAnim.onfinish = finish;
+        lcDialogAnim.oncancel = function () {};
+
+        if (lcBackdrop) {
+          lcBackdropAnim = lcBackdrop.animate(
+            [{ opacity: 1 }, { opacity: 0 }],
+            { duration: lcCloseDuration, easing: lcEase, fill: "both" }
+          );
+        }
+      };
+
+      lcCards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          lcOpenDialog(card);
+        });
+        card.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
+            event.preventDefault();
+            lcOpenDialog(card);
+          }
+        });
+      });
+
+      if (lcBackdrop) lcBackdrop.addEventListener("click", lcCloseDialog);
+      if (lcCloseBtn) lcCloseBtn.addEventListener("click", lcCloseDialog);
+
+      window.addEventListener("resize", function () {
+        if (!lcOpen || !lcFinal) return;
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        var w = Math.min(920, Math.round(vw * 0.92));
+        var h = Math.min(lcFinal.height, Math.round(vh * 0.9));
+        var left = Math.round((vw - w) / 2);
+        var top = Math.max(0, Math.round((vh - h) / 2));
+        lcDialog.style.width = w + "px";
+        lcDialog.style.height = h + "px";
+        lcDialog.style.left = left + "px";
+        lcDialog.style.top = top + "px";
+        lcFinal = { left: left, top: top, width: w, height: h };
+      });
+    }
+  }
 })();
 

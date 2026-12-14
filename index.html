@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=51">
+  <link rel="stylesheet" href="css/style.css?v=52">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111214'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-size='14' font-weight='700' fill='%23D7A8B0'%3EKG%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -150,68 +150,113 @@
         <header class="section-head">
           <p class="eyebrow"><span>// 02</span> projects</p>
           <h2>A system with a job to do.</h2>
-          <p class="section-intro">Scroll to rotate through the platforms I've designed and built — each one shipped to solve a real operational problem.</p>
+          <p class="section-intro">Open a project to read the full brief — what it does, who it serves, and the stack behind it.</p>
         </header>
-      </div>
 
-      <div class="radial-gallery" data-radial-gallery aria-label="Project gallery">
-        <div class="radial-gallery__pin" data-radial-pin>
-          <div class="radial-gallery__stage">
-            <div class="radial-gallery__wheel" data-radial-wheel>
-              <article class="project-card" data-radial-card>
-                <div class="project-card__inner">
-                  <figure class="project-card__media">
-                    <img class="shot-night" src="assets/images/lgu-road-monitoring.png?v=4" loading="lazy" decoding="async" alt="Road and Transportation Monitoring homepage" width="926" height="556">
-                    <img class="shot-day" src="assets/images/lgu-road-monitoring-day.png" loading="lazy" decoding="async" alt="Road and Transportation Monitoring homepage" width="916" height="558">
-                  </figure>
-                  <div class="project-card__body">
-                    <p class="mono-label">// PROJECT 01</p>
-                    <h3>LGU Road &amp; Transportation Monitoring System</h3>
-                    <p class="project-category">Transportation &amp; Infrastructure</p>
-                    <p class="project-card__desc">An interactive infrastructure and transportation monitoring platform designed to improve public reporting, road condition monitoring, infrastructure project tracking, and transportation management through interactive mapping and centralized information management.</p>
-                    <p class="project-card__stack">Leaflet · JavaScript · PHP · MySQL · TomTom Maps · ArcGIS · Gemini API</p>
-                    <a class="btn btn-primary project-card__link" href="projects/road-monitoring/index.html">View Project</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="project-card" data-radial-card>
-                <div class="project-card__inner">
-                  <figure class="project-card__media">
-                    <img src="assets/images/brew-and-bean.png" loading="lazy" decoding="async" alt="Brew &amp; Bean coffee shop management and POS system dashboard" width="2560" height="1362">
-                  </figure>
-                  <div class="project-card__body">
-                    <p class="mono-label">// PROJECT 02</p>
-                    <h3>Brew &amp; Bean: Coffee Shop Management &amp; POS System</h3>
-                    <p class="project-category">Business Management &amp; POS</p>
-                    <p class="project-card__desc">A comprehensive web-based coffee shop management system that integrates daily business operations into one platform. Features include point-of-sale transactions, QR-based customer ordering, kitchen queue management, inventory monitoring, and detailed sales analytics.</p>
-                    <p class="project-card__stack">PHP · MySQL · JavaScript · HTML · CSS</p>
-                    <a class="btn btn-primary project-card__link" href="projects/brew-and-bean/index.html">View Project</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="project-card" data-radial-card>
-                <div class="project-card__inner">
-                  <figure class="project-card__media">
-                    <img src="assets/images/onegov.png" loading="lazy" decoding="async" alt="OneGov PH government services application and tracking system" width="2554" height="1340">
-                  </figure>
-                  <div class="project-card__body">
-                    <p class="mono-label">// PROJECT 03</p>
-                    <h3>OneGov PH: Government Document Application &amp; Tracking System</h3>
-                    <p class="project-category">Government Services</p>
-                    <p class="project-card__desc">A centralized government services application and tracking platform designed to simplify citizen service requests through digital application workflows, document management, payment integration, and administrative processing.</p>
-                    <p class="project-card__stack">Python · Flask · MySQL · JavaScript · HTML · CSS</p>
-                    <a class="btn btn-primary project-card__link" href="projects/onegov-ph/index.html">View Project</a>
-                  </div>
-                </div>
-              </article>
+        <div class="lc-grid" data-lc-grid>
+          <div class="lc-card" role="button" tabindex="0" data-lc-card
+            data-lc-index="01"
+            data-lc-title="LGU Road &amp; Transportation Monitoring System"
+            data-lc-category="Transportation &amp; Infrastructure"
+            data-lc-desc="An interactive infrastructure and transportation monitoring platform designed to improve public reporting, road condition monitoring, infrastructure project tracking, and transportation management through interactive mapping and centralized information management."
+            data-lc-stack="Leaflet · JavaScript · PHP · MySQL · TomTom Maps · ArcGIS · Gemini API"
+            data-lc-href="projects/road-monitoring/index.html"
+            data-lc-repo="https://github.com/Iamtintinn/lg-road-monitoring"
+            data-lc-img="assets/images/lgu-road-monitoring.png?v=4"
+            data-lc-img-day="assets/images/lgu-road-monitoring-day.png"
+            aria-haspopup="dialog"
+            aria-label="Open project: LGU Road &amp; Transportation Monitoring System">
+            <figure class="lc-card__media">
+              <img class="shot-night" src="assets/images/lgu-road-monitoring.png?v=4" alt="" width="926" height="556" loading="lazy" decoding="async">
+              <img class="shot-day" src="assets/images/lgu-road-monitoring-day.png" alt="" width="916" height="558" loading="lazy" decoding="async">
+            </figure>
+            <div class="lc-card__body">
+              <div class="lc-card__lead">
+                <p class="mono-label">// PROJECT 01</p>
+                <h3>LGU Road &amp; Transportation Monitoring System</h3>
+                <p class="lc-card__category">Transportation &amp; Infrastructure</p>
+              </div>
+              <span class="lc-card__plus" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
+              </span>
             </div>
           </div>
 
-          <div class="radial-gallery__cue" aria-hidden="true">
-            <span>Scroll to rotate</span>
-            <span class="radial-gallery__line"></span>
+          <div class="lc-card" role="button" tabindex="0" data-lc-card
+            data-lc-index="02"
+            data-lc-title="Brew &amp; Bean: Coffee Shop Management &amp; POS System"
+            data-lc-category="Business Management &amp; POS"
+            data-lc-desc="A comprehensive web-based coffee shop management system that integrates daily business operations into one platform. Features include point-of-sale transactions, QR-based customer ordering, kitchen queue management, inventory monitoring, and detailed sales analytics."
+            data-lc-stack="PHP · MySQL · JavaScript · HTML · CSS"
+            data-lc-href="projects/brew-and-bean/index.html"
+            data-lc-repo="https://github.com/Iamtintinn/coffee_shop_system"
+            data-lc-img="assets/images/brew-and-bean.png"
+            aria-haspopup="dialog"
+            aria-label="Open project: Brew &amp; Bean Coffee Shop Management and POS System">
+            <figure class="lc-card__media">
+              <img src="assets/images/brew-and-bean.png" alt="" width="2560" height="1362" loading="lazy" decoding="async">
+            </figure>
+            <div class="lc-card__body">
+              <div class="lc-card__lead">
+                <p class="mono-label">// PROJECT 02</p>
+                <h3>Brew &amp; Bean: Coffee Shop Management &amp; POS System</h3>
+                <p class="lc-card__category">Business Management &amp; POS</p>
+              </div>
+              <span class="lc-card__plus" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="lc-card" role="button" tabindex="0" data-lc-card
+            data-lc-index="03"
+            data-lc-title="OneGov PH: Government Document Application &amp; Tracking System"
+            data-lc-category="Government Services"
+            data-lc-desc="A centralized government services application and tracking platform designed to simplify citizen service requests through digital application workflows, document management, payment integration, and administrative processing."
+            data-lc-stack="Python · Flask · MySQL · JavaScript · HTML · CSS"
+            data-lc-href="projects/onegov-ph/index.html"
+            data-lc-repo="https://github.com/Iamtintinn/OneGov-PH"
+            data-lc-img="assets/images/onegov.png"
+            aria-haspopup="dialog"
+            aria-label="Open project: OneGov PH Government Document Application and Tracking System">
+            <figure class="lc-card__media">
+              <img src="assets/images/onegov.png" alt="" width="2554" height="1340" loading="lazy" decoding="async">
+            </figure>
+            <div class="lc-card__body">
+              <div class="lc-card__lead">
+                <p class="mono-label">// PROJECT 03</p>
+                <h3>OneGov PH: Government Document Application &amp; Tracking System</h3>
+                <p class="lc-card__category">Government Services</p>
+              </div>
+              <span class="lc-card__plus" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lc-overlay" data-lc-overlay hidden>
+        <div class="lc-backdrop" data-lc-backdrop></div>
+        <div class="lc-dialog" data-lc-dialog role="dialog" aria-modal="true" aria-labelledby="lc-dialog-title" aria-describedby="lc-dialog-desc" tabindex="-1">
+          <button type="button" class="lc-dialog__close" data-lc-close aria-label="Close project">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+          </button>
+          <div class="lc-dialog__scroll">
+            <div class="lc-dialog__media">
+              <img data-lc-dialog-img alt="" decoding="async">
+            </div>
+            <div class="lc-dialog__body">
+              <p class="mono-label" data-lc-dialog-index>// PROJECT 01</p>
+              <h2 class="lc-dialog__title" id="lc-dialog-title" data-lc-dialog-title></h2>
+              <p class="lc-dialog__category" data-lc-dialog-category></p>
+              <p class="lc-dialog__desc" id="lc-dialog-desc" data-lc-dialog-desc></p>
+              <p class="lc-dialog__stack" data-lc-dialog-stack></p>
+              <div class="lc-dialog__actions">
+                <a class="btn btn-primary lc-dialog__link" data-lc-dialog-link href="#">View Project</a>
+                <a class="btn btn-ghost" data-lc-dialog-repo href="#" target="_blank" rel="noopener noreferrer">View Repository</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
