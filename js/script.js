@@ -156,40 +156,56 @@
       }
     }
 
-    function openModalAtIndex(index) {
-      if (index < 0 || index >= certificateCards.length) return;
-      var card = certificateCards[index];
-      currentCertIndex = index;
-      lastTrigger = card;
+    function applyModalContent(source) {
+      if (!source) return;
       if (modalImage) {
-        modalImage.src = card.getAttribute("data-src");
-        modalImage.alt = card.getAttribute("data-alt") || "Certificate preview";
+        modalImage.src = source.getAttribute("data-src") || "";
+        modalImage.alt = source.getAttribute("data-alt") || "Certificate preview";
       }
-      if (modalTitle) modalTitle.textContent = card.getAttribute("data-title") || "Certificate preview";
-      if (modalNote) modalNote.textContent = card.getAttribute("data-note") || "";
+      if (modalTitle) modalTitle.textContent = source.getAttribute("data-title") || "Certificate preview";
+      if (modalNote) modalNote.textContent = source.getAttribute("data-note") || "";
+    }
+
+    function showModal() {
       document.body.classList.add("modal-open");
       if (typeof certificateModal.showModal === "function") certificateModal.showModal();
       else certificateModal.setAttribute("open", "");
     }
 
+    function openModalAtIndex(index) {
+      if (index < 0 || index >= certificateCards.length) return;
+      currentCertIndex = index;
+      applyModalContent(certificateCards[index]);
+      showModal();
+    }
+
+    function findCertIndexBySrc(src) {
+      for (var i = 0; i < certificateCards.length; i++) {
+        if (certificateCards[i].getAttribute("data-src") === src) return i;
+      }
+      return -1;
+    }
+
     function openModalForTrigger(trigger) {
+      lastTrigger = trigger;
       var index = certificateCards.indexOf(trigger);
       if (index === -1) {
-        var front = document.querySelector("[data-cert-card].is-front");
-        index = front ? certificateCards.indexOf(front) : 0;
+        index = findCertIndexBySrc(trigger.getAttribute("data-src"));
       }
-      if (index !== -1) {
-        openModalAtIndex(index);
-      }
+      currentCertIndex = index;
+      applyModalContent(trigger);
+      showModal();
     }
 
     function showPrev() {
+      if (currentCertIndex < 0) return;
       var nextIndex = currentCertIndex - 1;
       if (nextIndex < 0) nextIndex = certificateCards.length - 1;
       openModalAtIndex(nextIndex);
     }
 
     function showNext() {
+      if (currentCertIndex < 0) return;
       var nextIndex = currentCertIndex + 1;
       if (nextIndex >= certificateCards.length) nextIndex = 0;
       openModalAtIndex(nextIndex);
