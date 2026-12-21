@@ -554,7 +554,7 @@
     var githubUserUrl = "https://api.github.com/users/" + githubUser;
     var githubReposUrl = "https://api.github.com/users/" + githubUser + "/repos?sort=updated&per_page=6";
     var githubStatus = githubPanel.querySelector("[data-github-status]");
-    var githubRepoList = githubPanel.querySelector("[data-github-repos-list]");
+    var githubList = githubPanel.querySelector("[data-github-list]");
 
     function setGithubText(selector, value) {
       var target = githubPanel.querySelector(selector);
@@ -577,56 +577,52 @@
     }
 
     function renderGithubRepos(repos) {
-      if (!githubRepoList) return;
+      if (!githubList) return;
 
-      githubRepoList.textContent = "";
-
-      var publicRepos = repos.filter(function (repo) {
+      var githubItems = repos.filter(function (repo) {
         return !repo.fork;
-      }).slice(0, 6);
+      }).slice(0, 4);
 
-      if (!publicRepos.length) {
+      githubList.textContent = "";
+
+      if (!githubItems.length) {
+        githubList.hidden = true;
         if (githubStatus) githubStatus.textContent = "No public repositories to display yet.";
         return;
       }
 
-      publicRepos.forEach(function (repo) {
+      githubItems.forEach(function (repo) {
         var item = document.createElement("li");
-        item.className = "github-repo";
+        item.className = "github-list__item";
 
-        var heading = document.createElement("h3");
         var link = document.createElement("a");
+        link.className = "github-list__name";
         link.href = repo.html_url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.textContent = repo.name;
-        heading.appendChild(link);
-        item.appendChild(heading);
+        item.appendChild(link);
+
+        var metaParts = [];
+        if (repo.language) metaParts.push(repo.language);
+        if (repo.updated_at) metaParts.push("Updated " + formatGithubDate(repo.updated_at));
+
+        var meta = document.createElement("p");
+        meta.className = "github-list__meta";
+        meta.textContent = metaParts.length ? metaParts.join(" · ") : "Public repository";
+        item.appendChild(meta);
 
         if (repo.description) {
           var description = document.createElement("p");
+          description.className = "github-list__description";
           description.textContent = repo.description;
           item.appendChild(description);
         }
 
-        var meta = document.createElement("p");
-        meta.className = "github-repo-meta";
-
-        [
-          repo.language,
-          repo.stargazers_count ? repo.stargazers_count + " stars" : "",
-          repo.updated_at ? "Updated " + formatGithubDate(repo.updated_at) : ""
-        ].forEach(function (label) {
-          if (!label) return;
-          var span = document.createElement("span");
-          span.textContent = label;
-          meta.appendChild(span);
-        });
-
-        item.appendChild(meta);
-        githubRepoList.appendChild(item);
+        githubList.appendChild(item);
       });
 
+      githubList.hidden = false;
       if (githubStatus) githubStatus.textContent = "";
     }
 
@@ -1401,5 +1397,6 @@
       });
     }
   }
+
 })();
 
