@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=88">
+  <link rel="stylesheet" href="css/style.css?v=91">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111214'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-size='14' font-weight='700' fill='%23D7A8B0'%3EKG%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -506,45 +506,112 @@
       </div>
     </section>
 
-    <section class="section" id="services" data-reveal>
+    <section class="section service-showcase" id="services" data-reveal>
       <div class="wrap">
-        <div class="service-bento">
-          <div class="service-bento__head">
-            <div class="service-bento__heading-row">
-              <div>
-                <p class="eyebrow"><span>// 07</span> services</p>
-                <h2>Web Development Services</h2>
-              </div>
-              <p class="service-bento__intro">Development services I can provide for employment opportunities and freelance projects.</p>
-            </div>
+        <header class="service-showcase__head">
+          <div>
+            <p class="eyebrow"><span>// 07</span> services</p>
+            <h2>Web Development Services</h2>
           </div>
+          <p class="service-showcase__intro">Development services I can provide for employment opportunities and freelance projects.</p>
+        </header>
 
-          <ol class="service-bento__grid service-bento__grid--simple">
-            <li class="service-bento__card service-bento__card--accent">
-              <p class="service-bento__kicker">01</p>
-              <h3>Website Development</h3>
-              <p>Responsive websites built with HTML, CSS, and JavaScript, organized around clear content and practical use.</p>
-            </li>
+        <ol class="service-showcase__grid">
+          <li>
+            <a class="notched-card" href="#contact">
+              <div class="notched-card__media">
+                <div class="notched-card__cover">
+                  <img src="assets/images/services/website-development.jpg" alt="A modern desktop monitor displaying a clean website in a bright minimalist workspace." width="1600" height="1200" loading="lazy" decoding="async">
+                </div>
+                <span class="notched-card__badge">01</span>
+                <span class="notched-card__notch" aria-hidden="true"></span>
+                <span class="notched-card__fillet notched-card__fillet--top" aria-hidden="true"></span>
+                <span class="notched-card__fillet notched-card__fillet--left" aria-hidden="true"></span>
+                <span class="notched-card__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </span>
+              </div>
+              <h3 class="notched-card__title">Website Development</h3>
+              <p class="notched-card__desc">Responsive websites built with HTML, CSS, and JavaScript, organized around clear content and practical use.</p>
+              <ul class="notched-card__tags" aria-label="Website Development tags">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>Responsive Design</li>
+              </ul>
+            </a>
+          </li>
 
-            <li class="service-bento__card service-bento__card--highlight">
-              <p class="service-bento__kicker">02</p>
-              <h3>Business Website Development</h3>
-              <p>Websites that present a business’s services, information, and contact details in a clear and organized way.</p>
-            </li>
+          <li>
+            <a class="notched-card" href="#contact">
+              <div class="notched-card__media">
+                <div class="notched-card__cover">
+                  <img src="assets/images/services/business-website.jpg" alt="A modern business office desk with a desktop computer overlooking the city." width="1600" height="1200" loading="lazy" decoding="async">
+                </div>
+                <span class="notched-card__badge">02</span>
+                <span class="notched-card__notch" aria-hidden="true"></span>
+                <span class="notched-card__fillet notched-card__fillet--top" aria-hidden="true"></span>
+                <span class="notched-card__fillet notched-card__fillet--left" aria-hidden="true"></span>
+                <span class="notched-card__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </span>
+              </div>
+              <h3 class="notched-card__title">Business Website Development</h3>
+              <p class="notched-card__desc">Websites that present a business’s services, information, and contact details in a clear and organized way.</p>
+              <ul class="notched-card__tags" aria-label="Business Website Development tags">
+                <li>Business Websites</li>
+                <li>UI Design</li>
+              </ul>
+            </a>
+          </li>
 
-            <li class="service-bento__card service-bento__card--secondary">
-              <p class="service-bento__kicker">03</p>
-              <h3>PHP Web Application Development</h3>
-              <p>Web applications built with PHP and MySQL, including forms, records management, and application workflows.</p>
-            </li>
+          <li>
+            <a class="notched-card" href="#contact">
+              <div class="notched-card__media">
+                <div class="notched-card__cover">
+                  <img src="assets/images/services/php-web-application.jpg" alt="A professional software development workspace with a laptop showing an analytics dashboard." width="1600" height="1200" loading="lazy" decoding="async">
+                </div>
+                <span class="notched-card__badge">03</span>
+                <span class="notched-card__notch" aria-hidden="true"></span>
+                <span class="notched-card__fillet notched-card__fillet--top" aria-hidden="true"></span>
+                <span class="notched-card__fillet notched-card__fillet--left" aria-hidden="true"></span>
+                <span class="notched-card__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </span>
+              </div>
+              <h3 class="notched-card__title">PHP Web Application Development</h3>
+              <p class="notched-card__desc">Web applications built with PHP and MySQL, including forms, records management, and application workflows.</p>
+              <ul class="notched-card__tags" aria-label="PHP Web Application Development tags">
+                <li>PHP</li>
+                <li>MySQL</li>
+                <li>Web Applications</li>
+              </ul>
+            </a>
+          </li>
 
-            <li class="service-bento__card service-bento__card--base">
-              <p class="service-bento__kicker">04</p>
-              <h3>WordPress Website Development</h3>
-              <p>WordPress websites set up so pages and content can be managed and updated through WordPress.</p>
-            </li>
-          </ol>
-        </div>
+          <li>
+            <a class="notched-card" href="#contact">
+              <div class="notched-card__media">
+                <div class="notched-card__cover">
+                  <img src="assets/images/services/wordpress-development.jpg" alt="A bright creative workspace with a desktop computer showing a website design interface." width="1600" height="1200" loading="lazy" decoding="async">
+                </div>
+                <span class="notched-card__badge">04</span>
+                <span class="notched-card__notch" aria-hidden="true"></span>
+                <span class="notched-card__fillet notched-card__fillet--top" aria-hidden="true"></span>
+                <span class="notched-card__fillet notched-card__fillet--left" aria-hidden="true"></span>
+                <span class="notched-card__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </span>
+              </div>
+              <h3 class="notched-card__title">WordPress Website Development</h3>
+              <p class="notched-card__desc">WordPress websites set up so pages and content can be managed and updated through WordPress.</p>
+              <ul class="notched-card__tags" aria-label="WordPress Website Development tags">
+                <li>WordPress</li>
+                <li>CMS</li>
+                <li>Website Management</li>
+              </ul>
+            </a>
+          </li>
+        </ol>
       </div>
     </section>
 
