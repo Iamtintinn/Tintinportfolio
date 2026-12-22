@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=91">
+  <link rel="stylesheet" href="css/style.css?v=94">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111214'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-size='14' font-weight='700' fill='%23D7A8B0'%3EKG%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -394,114 +394,276 @@
         <header class="section-head">
           <p class="eyebrow"><span>// 06</span> projects</p>
           <h2>A system with a job to do.</h2>
-          <p class="section-intro">Open a project to read the full brief — what it does, who it serves, and the stack behind it.</p>
+          <p class="section-intro">Explore each project’s stack, features, and links — hover or tap a card to flip it.</p>
         </header>
 
-        <div class="lc-grid" data-lc-grid>
-          <div class="lc-card" role="button" tabindex="0" data-lc-card
-            data-lc-index="01"
-            data-lc-title="LGU Road &amp; Transportation Monitoring System"
-            data-lc-category="Transportation &amp; Infrastructure"
-            data-lc-desc="An interactive infrastructure and transportation monitoring platform designed to improve public reporting, road condition monitoring, infrastructure project tracking, and transportation management through interactive mapping and centralized information management."
-            data-lc-stack="Leaflet · JavaScript · PHP · MySQL · TomTom Maps · ArcGIS · Gemini API"
-            data-lc-href="projects/road-monitoring/index.html"
-            data-lc-repo="https://github.com/Iamtintinn/lg-road-monitoring"
-            data-lc-img="assets/images/lgu-road-monitoring.png?v=4"
-            data-lc-img-day="assets/images/lgu-road-monitoring-day.png"
-            aria-haspopup="dialog"
-            aria-label="Open project: LGU Road &amp; Transportation Monitoring System">
-            <figure class="lc-card__media">
-              <img class="shot-night" src="assets/images/lgu-road-monitoring.png?v=4" alt="" width="926" height="556" loading="lazy" decoding="async">
-              <img class="shot-day" src="assets/images/lgu-road-monitoring-day.png" alt="" width="916" height="558" loading="lazy" decoding="async">
-            </figure>
-            <div class="lc-card__body">
-              <div class="lc-card__lead">
-                <p class="mono-label">// PROJECT 01</p>
-                <h3>LGU Road &amp; Transportation Monitoring System</h3>
-                <p class="lc-card__category">Transportation &amp; Infrastructure</p>
+        <div class="pf-grid">
+          <article class="pf-card" data-pf-card tabindex="0" aria-label="LGU Road and Transportation Monitoring System project card. Hover or focus to view details and links.">
+            <div class="pf-card__inner">
+              <div class="pf-face pf-face--front">
+                <div class="pf-front__media">
+                  <img class="pf-shot pf-shot--night" src="assets/images/lgu-road-monitoring.png?v=4" alt="LGU Road and Transportation Monitoring System dashboard" width="926" height="556" loading="lazy" decoding="async">
+                  <img class="pf-shot pf-shot--day" src="assets/images/lgu-road-monitoring-day.png" alt="" width="916" height="558" loading="lazy" decoding="async">
+                  <span class="pf-front__index">01</span>
+                  <span class="pf-front__badge">
+                    <svg class="pf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+                    Transportation &amp; Infrastructure
+                  </span>
+                </div>
+                <div class="pf-front__body">
+                  <p class="pf-front__kicker">// Project 01</p>
+                  <h3 class="pf-front__title">LGU Road &amp; Transportation Monitoring System</h3>
+                  <p class="pf-front__desc">A web-based monitoring system for Quezon City covering road, transportation, flood, and infrastructure information in one interactive platform.</p>
+                  <ul class="pf-front__tech" aria-label="Key technologies">
+                    <li>PHP</li>
+                    <li>MySQL</li>
+                    <li>Leaflet</li>
+                  </ul>
+                  <div class="pf-front__hint">
+                    <span><span class="pf-hint-hover">Hover to explore</span><span class="pf-hint-tap">Tap to explore</span></span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </div>
+                </div>
               </div>
-              <span class="lc-card__plus" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
-              </span>
-            </div>
-          </div>
 
-          <div class="lc-card" role="button" tabindex="0" data-lc-card
-            data-lc-index="02"
-            data-lc-title="Brew &amp; Bean: Coffee Shop Management &amp; POS System"
-            data-lc-category="Business Management &amp; POS"
-            data-lc-desc="A comprehensive web-based coffee shop management system that integrates daily business operations into one platform. Features include point-of-sale transactions, QR-based customer ordering, kitchen queue management, inventory monitoring, and detailed sales analytics."
-            data-lc-stack="PHP · MySQL · JavaScript · HTML · CSS"
-            data-lc-href="projects/brew-and-bean/index.html"
-            data-lc-repo="https://github.com/Iamtintinn/coffee_shop_system"
-            data-lc-img="assets/images/brew-and-bean.png"
-            aria-haspopup="dialog"
-            aria-label="Open project: Brew &amp; Bean Coffee Shop Management and POS System">
-            <figure class="lc-card__media">
-              <img src="assets/images/brew-and-bean.png" alt="" width="2560" height="1362" loading="lazy" decoding="async">
-            </figure>
-            <div class="lc-card__body">
-              <div class="lc-card__lead">
-                <p class="mono-label">// PROJECT 02</p>
-                <h3>Brew &amp; Bean: Coffee Shop Management &amp; POS System</h3>
-                <p class="lc-card__category">Business Management &amp; POS</p>
+              <div class="pf-face pf-face--back">
+                <div class="pf-back__head">
+                  <p class="pf-back__kicker">// Project 01</p>
+                  <h3 class="pf-back__title">LGU Road &amp; Transportation Monitoring System</h3>
+                  <p class="pf-back__category">Transportation &amp; Infrastructure</p>
+                </div>
+                <div class="pf-back__content">
+                  <p class="pf-back__overview">An interactive infrastructure and transportation monitoring platform designed to improve public reporting, road condition monitoring, infrastructure project tracking, and transportation management through interactive mapping and centralized information management.</p>
+                  <div class="pf-back__block">
+                    <p class="pf-back__label">Technologies</p>
+                    <ul class="pf-back__tags">
+                      <li>PHP</li><li>MySQL</li><li>Leaflet</li><li>JavaScript</li><li>TomTom Maps</li><li>ArcGIS</li><li>Gemini API</li>
+                    </ul>
+                  </div>
+                  <div class="pf-back__block">
+                    <p class="pf-back__label">Main features</p>
+                    <ul class="pf-back__features">
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Road &amp; transportation information</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Road condition monitoring</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Flood monitoring</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Interactive maps</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Public reporting &amp; project tracking</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>AI integration with Gemini</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="pf-back__actions">
+                  <a class="pf-btn pf-btn--primary" href="projects/road-monitoring/index.html">
+                    View Live Demo
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </a>
+                  <a class="pf-btn pf-btn--ghost" href="https://github.com/Iamtintinn/lg-road-monitoring" target="_blank" rel="noopener noreferrer">
+                    View Repository
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                  </a>
+                </div>
               </div>
-              <span class="lc-card__plus" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
-              </span>
             </div>
-          </div>
+          </article>
 
-          <div class="lc-card" role="button" tabindex="0" data-lc-card
-            data-lc-index="03"
-            data-lc-title="OneGov PH: Government Document Application &amp; Tracking System"
-            data-lc-category="Government Services"
-            data-lc-desc="A centralized government services application and tracking platform designed to simplify citizen service requests through digital application workflows, document management, payment integration, and administrative processing."
-            data-lc-stack="Python · Flask · MySQL · JavaScript · HTML · CSS"
-            data-lc-href="projects/onegov-ph/index.html"
-            data-lc-repo="https://github.com/Iamtintinn/OneGov-PH"
-            data-lc-img="assets/images/onegov.png"
-            aria-haspopup="dialog"
-            aria-label="Open project: OneGov PH Government Document Application and Tracking System">
-            <figure class="lc-card__media">
-              <img src="assets/images/onegov.png" alt="" width="2554" height="1340" loading="lazy" decoding="async">
-            </figure>
-            <div class="lc-card__body">
-              <div class="lc-card__lead">
-                <p class="mono-label">// PROJECT 03</p>
-                <h3>OneGov PH: Government Document Application &amp; Tracking System</h3>
-                <p class="lc-card__category">Government Services</p>
+          <article class="pf-card" data-pf-card tabindex="0" aria-label="Brew and Bean Coffee Shop Management and POS System project card. Hover or focus to view details and links.">
+            <div class="pf-card__inner">
+              <div class="pf-face pf-face--front">
+                <div class="pf-front__media">
+                  <img class="pf-shot" src="assets/images/brew-and-bean.png" alt="Brew and Bean Coffee Shop Management and POS System dashboard" width="2560" height="1362" loading="lazy" decoding="async">
+                  <span class="pf-front__index">02</span>
+                  <span class="pf-front__badge">
+                    <svg class="pf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>
+                    Business Management &amp; POS
+                  </span>
+                </div>
+                <div class="pf-front__body">
+                  <p class="pf-front__kicker">// Project 02</p>
+                  <h3 class="pf-front__title">Brew &amp; Bean: Coffee Shop Management &amp; POS System</h3>
+                  <p class="pf-front__desc">A coffee shop management system with POS, inventory, product management, reporting, QR ordering, and kitchen queue management.</p>
+                  <ul class="pf-front__tech" aria-label="Key technologies">
+                    <li>PHP</li>
+                    <li>MySQL</li>
+                    <li>JavaScript</li>
+                  </ul>
+                  <div class="pf-front__hint">
+                    <span><span class="pf-hint-hover">Hover to explore</span><span class="pf-hint-tap">Tap to explore</span></span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </div>
+                </div>
               </div>
-              <span class="lc-card__plus" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <div class="lc-overlay" data-lc-overlay hidden>
-        <div class="lc-backdrop" data-lc-backdrop></div>
-        <div class="lc-dialog" data-lc-dialog role="dialog" aria-modal="true" aria-labelledby="lc-dialog-title" aria-describedby="lc-dialog-desc" tabindex="-1">
-          <button type="button" class="lc-dialog__close" data-lc-close aria-label="Close project">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
-          </button>
-          <div class="lc-dialog__scroll">
-            <div class="lc-dialog__media">
-              <img data-lc-dialog-img alt="" decoding="async">
-            </div>
-            <div class="lc-dialog__body">
-              <p class="mono-label" data-lc-dialog-index>// PROJECT 01</p>
-              <h2 class="lc-dialog__title" id="lc-dialog-title" data-lc-dialog-title></h2>
-              <p class="lc-dialog__category" data-lc-dialog-category></p>
-              <p class="lc-dialog__desc" id="lc-dialog-desc" data-lc-dialog-desc></p>
-              <p class="lc-dialog__stack" data-lc-dialog-stack></p>
-              <div class="lc-dialog__actions">
-                <a class="btn btn-primary lc-dialog__link" data-lc-dialog-link href="#">View Project</a>
-                <a class="btn btn-ghost" data-lc-dialog-repo href="#" target="_blank" rel="noopener noreferrer">View Repository</a>
+              <div class="pf-face pf-face--back">
+                <div class="pf-back__head">
+                  <p class="pf-back__kicker">// Project 02</p>
+                  <h3 class="pf-back__title">Brew &amp; Bean: Coffee Shop Management &amp; POS System</h3>
+                  <p class="pf-back__category">Business Management &amp; POS</p>
+                </div>
+                <div class="pf-back__content">
+                  <p class="pf-back__overview">A comprehensive web-based coffee shop management system that integrates daily business operations into one platform. Features include point-of-sale transactions, QR-based customer ordering, kitchen queue management, inventory monitoring, and detailed sales analytics.</p>
+                  <div class="pf-back__block">
+                    <p class="pf-back__label">Technologies</p>
+                    <ul class="pf-back__tags">
+                      <li>PHP</li><li>MySQL</li><li>JavaScript</li><li>HTML</li><li>CSS</li>
+                    </ul>
+                  </div>
+                  <div class="pf-back__block">
+                    <p class="pf-back__label">Main features</p>
+                    <ul class="pf-back__features">
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Point-of-sale transactions</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Inventory monitoring</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Product management</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Sales reporting &amp; analytics</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>QR-based customer ordering</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Kitchen queue management</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="pf-back__actions">
+                  <a class="pf-btn pf-btn--primary" href="projects/brew-and-bean/index.html">
+                    View Live Demo
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </a>
+                  <a class="pf-btn pf-btn--ghost" href="https://github.com/Iamtintinn/coffee_shop_system" target="_blank" rel="noopener noreferrer">
+                    View Repository
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
+          </article>
+
+          <article class="pf-card" data-pf-card tabindex="0" aria-label="OneGov PH Government Document Application and Tracking System project card. Hover or focus to view details and links.">
+            <div class="pf-card__inner">
+              <div class="pf-face pf-face--front">
+                <div class="pf-front__media">
+                  <img class="pf-shot" src="assets/images/onegov.png" alt="OneGov PH Government Document Application and Tracking System dashboard" width="2554" height="1340" loading="lazy" decoding="async">
+                  <span class="pf-front__index">03</span>
+                  <span class="pf-front__badge">
+                    <svg class="pf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+                    Government Services
+                  </span>
+                </div>
+                <div class="pf-front__body">
+                  <p class="pf-front__kicker">// Project 03</p>
+                  <h3 class="pf-front__title">OneGov PH: Government Document Application &amp; Tracking System</h3>
+                  <p class="pf-front__desc">A government services and delivery-oriented web application with location pinning, interactive maps, and order tracking.</p>
+                  <ul class="pf-front__tech" aria-label="Key technologies">
+                    <li>Python</li>
+                    <li>Flask</li>
+                    <li>TiDB</li>
+                  </ul>
+                  <div class="pf-front__hint">
+                    <span><span class="pf-hint-hover">Hover to explore</span><span class="pf-hint-tap">Tap to explore</span></span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pf-face pf-face--back">
+                <div class="pf-back__head">
+                  <p class="pf-back__kicker">// Project 03</p>
+                  <h3 class="pf-back__title">OneGov PH: Government Document Application &amp; Tracking System</h3>
+                  <p class="pf-back__category">Government Services</p>
+                </div>
+                <div class="pf-back__content">
+                  <p class="pf-back__overview">A centralized government services application and tracking platform designed to simplify citizen service requests through digital application workflows, document management, payment integration, and administrative processing.</p>
+                  <div class="pf-back__block">
+                    <p class="pf-back__label">Technologies</p>
+                    <ul class="pf-back__tags">
+                      <li>Python</li><li>Flask</li><li>TiDB</li><li>MySQL</li><li>Leaflet</li><li>Gemini</li><li>JavaScript</li><li>HTML</li><li>CSS</li>
+                    </ul>
+                  </div>
+                  <div class="pf-back__block">
+                    <p class="pf-back__label">Main features</p>
+                    <ul class="pf-back__features">
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Location pinning</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Interactive maps</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Order tracking</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Digital application workflows</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Document management</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Payment integration</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="pf-back__actions">
+                  <a class="pf-btn pf-btn--primary" href="projects/onegov-ph/index.html">
+                    View Live Demo
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </a>
+                  <a class="pf-btn pf-btn--ghost" href="https://github.com/Iamtintinn/OneGov-PH" target="_blank" rel="noopener noreferrer">
+                    View Repository
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pf-card" data-pf-card tabindex="0" aria-label="Nexora Technologies business website project card. Hover or focus to view details and links.">
+            <div class="pf-card__inner">
+              <div class="pf-face pf-face--front">
+                <div class="pf-front__media">
+                  <img class="pf-shot" src="projects/nexora-technologies/images/nexora-1.png" alt="Nexora Technologies homepage hero with the headline Turning Ideas Into Digital Solutions" width="2522" height="1352" loading="lazy" decoding="async">
+                  <span class="pf-front__index">04</span>
+                  <span class="pf-front__badge">
+                    <svg class="pf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                    Business Website
+                  </span>
+                </div>
+                <div class="pf-front__body">
+                  <p class="pf-front__kicker">// Project 04</p>
+                  <h3 class="pf-front__title">Nexora Technologies</h3>
+                  <p class="pf-front__desc">A modern IT solutions website built with a custom WordPress theme, animated hero visuals, and responsive service and project sections.</p>
+                  <ul class="pf-front__tech" aria-label="Key technologies">
+                    <li>WordPress</li>
+                    <li>PHP</li>
+                    <li>JavaScript</li>
+                  </ul>
+                  <div class="pf-front__hint">
+                    <span><span class="pf-hint-hover">Hover to explore</span><span class="pf-hint-tap">Tap to explore</span></span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pf-face pf-face--back">
+                <div class="pf-back__head">
+                  <p class="pf-back__kicker">// Project 04</p>
+                  <h3 class="pf-back__title">Nexora Technologies</h3>
+                  <p class="pf-back__category">Business Website</p>
+                </div>
+                <div class="pf-back__content">
+                  <p class="pf-back__overview">An IT solutions company website focused on developing modern digital experiences and technology-driven solutions. The site presents its services, featured projects, process, and contact information through a custom WordPress theme with animated hero and particle visuals.</p>
+                  <div class="pf-back__block">
+                    <p class="pf-back__label">Technologies</p>
+                    <ul class="pf-back__tags">
+                      <li>WordPress</li><li>PHP</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>WebGL</li>
+                    </ul>
+                  </div>
+                  <div class="pf-back__block">
+                    <p class="pf-back__label">Services</p>
+                    <ul class="pf-back__features">
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Web Development</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Software Development</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>UI/UX Design</li>
+                      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>IT Consulting</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="pf-back__actions">
+                  <a class="pf-btn pf-btn--primary" href="projects/nexora-technologies/index.html">
+                    Visit Website
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </a>
+                  <a class="pf-btn pf-btn--ghost" href="projects/nexora-technologies/index.html#key-features">
+                    Explore Services
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -703,6 +865,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=24" defer></script>
+  <script src="js/script.js?v=25" defer></script>
 </body>
 </html>
