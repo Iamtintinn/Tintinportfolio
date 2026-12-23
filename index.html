@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=99">
+  <link rel="stylesheet" href="css/style.css?v=100">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111214'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-size='14' font-weight='700' fill='%23D7A8B0'%3EKG%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -854,16 +854,27 @@
                                 <span class="gh-graph__callout" data-github-graph-callout>Loading…</span>
                               </div>
                               <div class="gh-graph__plot">
-                                <svg class="gh-graph__svg" viewBox="0 0 420 82" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                                  <line class="gh-graph__grid" x1="0" y1="20" x2="420" y2="20"/>
-                                  <line class="gh-graph__grid" x1="0" y1="42" x2="420" y2="42"/>
-                                  <line class="gh-graph__grid" x1="0" y1="64" x2="420" y2="64"/>
-                                  <path class="gh-graph__area" data-github-graph-area d="M0 78 L420 78 L420 82 L0 82 Z"/>
-                                  <path class="gh-graph__line" data-github-graph-line d="M0 78 L420 78"/>
-                                  <circle class="gh-graph__dot" data-github-graph-dot cx="0" cy="0" r="4" hidden/>
-                                </svg>
-                                <div class="gh-graph__months" aria-hidden="true">
-                                  <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+                                <div class="gh-graph__calendar" data-github-graph-calendar role="img" aria-label="GitHub contribution heatmap for 2026">
+                                  <div class="gh-graph__months" data-github-graph-months aria-hidden="true"></div>
+                                  <div class="gh-graph__body">
+                                    <div class="gh-graph__days" aria-hidden="true">
+                                      <span style="grid-row: 2">Mon</span>
+                                      <span style="grid-row: 4">Wed</span>
+                                      <span style="grid-row: 6">Fri</span>
+                                    </div>
+                                    <div class="gh-graph__weeks" data-github-graph-weeks></div>
+                                  </div>
+                                  <div class="gh-graph__foot" aria-hidden="true">
+                                    <div class="gh-graph__legend">
+                                      <span>Less</span>
+                                      <span class="gh-graph__cell" data-level="0"></span>
+                                      <span class="gh-graph__cell" data-level="1"></span>
+                                      <span class="gh-graph__cell" data-level="2"></span>
+                                      <span class="gh-graph__cell" data-level="3"></span>
+                                      <span class="gh-graph__cell" data-level="4"></span>
+                                      <span>More</span>
+                                    </div>
+                                  </div>
                                 </div>
                                 <p class="gh-graph__status" data-github-contributions-status aria-live="polite">Loading 2026 activity…</p>
                               </div>
@@ -900,8 +911,8 @@
                   <button type="button" class="gh-spotlight__step" data-gh-spot-step data-gh-spot-target="contributions" aria-pressed="false">
                     <span class="gh-spotlight__rail" aria-hidden="true"><span></span></span>
                     <span class="gh-spotlight__num">02</span>
-                    <span class="gh-spotlight__title">A full year on one graph</span>
-                    <span class="gh-spotlight__body">Every contribution in 2026, grouped by month, with the busiest day called out before anyone has to ask.</span>
+                    <span class="gh-spotlight__title">The real GitHub contribution graph</span>
+                    <span class="gh-spotlight__body">Every contribution in 2026, plotted day by day in GitHub’s own contribution heatmap, with the busiest day called out.</span>
                   </button>
                 </li>
                 <li class="gh-spotlight__item">
@@ -991,6 +1002,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=28" defer></script>
+  <script src="js/script.js?v=29" defer></script>
 </body>
 </html>

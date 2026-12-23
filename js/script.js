@@ -568,9 +568,9 @@
     var githubContributionTotal = githubPanel.querySelector("[data-github-contribution-total]");
     var githubGraphCallout = githubPanel.querySelector("[data-github-graph-callout]");
     var githubGraphCard = githubPanel.querySelector(".gh-graph");
-    var githubGraphLine = githubPanel.querySelector("[data-github-graph-line]");
-    var githubGraphArea = githubPanel.querySelector("[data-github-graph-area]");
-    var githubGraphDot = githubPanel.querySelector("[data-github-graph-dot]");
+    var githubGraphCalendar = githubPanel.querySelector("[data-github-graph-calendar]");
+    var githubGraphWeeks = githubPanel.querySelector("[data-github-graph-weeks]");
+    var githubGraphMonths = githubPanel.querySelector("[data-github-graph-months]");
     var githubSpotlight = githubPanel.querySelector("[data-github-spotlight]");
     var githubLanguageColors = {
       HTML: "#e34c26",
@@ -619,11 +619,21 @@
       }
     }
 
+    function githubContributionLevel(count, maxCount) {
+      if (!count || count <= 0) return 0;
+      if (!maxCount || maxCount <= 0) return 1;
+      var ratio = count / maxCount;
+      if (ratio > 0.75) return 4;
+      if (ratio > 0.5) return 3;
+      if (ratio > 0.25) return 2;
+      return 1;
+    }
+
     function showGithubContributionsFallback(message) {
       if (githubContributionTotal) githubContributionTotal.textContent = "—";
       if (githubGraphCallout) githubGraphCallout.textContent = "Unavailable";
-      if (githubGraphDot) githubGraphDot.hidden = true;
       if (githubGraphCard) githubGraphCard.classList.add("is-error");
+      if (githubGraphCalendar) githubGraphCalendar.setAttribute("aria-label", "GitHub contribution heatmap unavailable");
       if (githubContributionsStatus) {
         githubContributionsStatus.hidden = false;
         githubContributionsStatus.textContent = message || "2026 contribution activity is temporarily unavailable. Visit my GitHub profile for the latest contribution history.";
@@ -632,7 +642,7 @@
     }
 
     function renderGithubContributions(data) {
-      if (!githubGraphLine || !githubGraphArea) return;
+      if (!githubGraphWeeks || !githubGraphMonths) return;
 
       var entries = data && Array.isArray(data.contributions) ? data.contributions : [];
       if (!entries.length) {
@@ -642,21 +652,19 @@
 
       var contributionMap = {};
       var computedTotal = 0;
-      var monthTotals = [];
-      var month;
-      for (month = 0; month < 12; month++) monthTotals.push(0);
       var peakDay = { count: 0, date: "" };
+      var maxCount = 0;
+      var year = Number(githubContributionsYear);
 
       entries.forEach(function (entry) {
         if (!entry || typeof entry.date !== "string" || entry.date.indexOf(githubContributionsYear + "-") !== 0) return;
         var count = typeof entry.count === "number" && isFinite(entry.count) ? Math.max(0, entry.count) : 0;
         contributionMap[entry.date] = {
           count: count,
-          level: entry.level
+          level: typeof entry.level === "number" && isFinite(entry.level) ? entry.level : null
         };
         computedTotal += count;
-        var monthIndex = Number(entry.date.slice(5, 7)) - 1;
-        if (monthIndex >= 0 && monthIndex < 12) monthTotals[monthIndex] += count;
+        if (count > maxCount) maxCount = count;
         if (count > peakDay.count) peakDay = { count: count, date: entry.date };
       });
 
@@ -668,44 +676,61 @@
       var reportedTotal = data && data.total && typeof data.total[githubContributionsYear] === "number"
         ? data.total[githubContributionsYear]
         : computedTotal;
-      var graphWidth = 420;
-      var graphHeight = 82;
-      var padX = 10;
-      var plotTop = 10;
-      var plotBottom = 72;
-      var plotWidth = graphWidth - padX * 2;
-      var maxMonth = Math.max.apply(null, monthTotals.concat([1]));
-      var points = monthTotals.map(function (total, index) {
-        return {
-          total: total,
-          x: padX + (plotWidth * index) / 11,
-          y: plotBottom - (total / maxMonth) * (plotBottom - plotTop)
-        };
-      });
-      var linePath = points.map(function (point, index) {
-        return (index === 0 ? "M" : "L") + point.x.toFixed(1) + " " + point.y.toFixed(1);
-      }).join(" ");
-      var areaPath = linePath +
-        " L" + (padX + plotWidth).toFixed(1) + " " + graphHeight +
-        " L" + padX + " " + graphHeight + " Z";
-      var peakMonth = 0;
-      for (var i = 1; i < points.length; i++) {
-        if (points[i].total > points[peakMonth].total) peakMonth = i;
+
+      var startDate = new Date(Date.UTC(year, 0, 1));
+      startDate.setUTCDate(startDate.getUTCDate() - startDate.getUTCDay());
+      var endDate = new Date(Date.UTC(year, 11, 31));
+      endDate.setUTCDate(endDate.getUTCDate() + (6 - endDate.getUTCDay()));
+      var totalDays = Math.round((endDate.getTime() - startDate.getTime()) / 86400000) + 1;
+      var weekCount = Math.round(totalDays / 7);
+      var dayFragment = document.createDocumentFragment();
+
+      for (var dayIndex = 0; dayIndex < totalDays; dayIndex++) {
+        var currentDate = new Date(startDate.getTime() + dayIndex * 86400000);
+        var dateKey = currentDate.toISOString().slice(0, 10);
+        var cell = document.createElement("span");
+        cell.className = "gh-graph__cell";
+
+        if (currentDate.getUTCFullYear() !== year) {
+          cell.classList.add("is-outside");
+          cell.setAttribute("aria-hidden", "true");
+        } else {
+          var contribution = contributionMap[dateKey];
+          var count = contribution ? contribution.count : 0;
+          var level = contribution && contribution.level !== null
+            ? Math.max(0, Math.min(4, Math.round(contribution.level)))
+            : githubContributionLevel(count, maxCount);
+          cell.dataset.level = String(level);
+          cell.dataset.date = dateKey;
+          cell.dataset.count = String(count);
+          cell.title = formatGithubShortDate(dateKey) + ", " + githubContributionsYear + ": " + count + (count === 1 ? " contribution" : " contributions");
+        }
+
+        dayFragment.appendChild(cell);
       }
 
-      githubGraphLine.setAttribute("d", linePath);
-      githubGraphArea.setAttribute("d", areaPath);
-      if (githubGraphDot) {
-        githubGraphDot.setAttribute("cx", points[peakMonth].x.toFixed(1));
-        githubGraphDot.setAttribute("cy", points[peakMonth].y.toFixed(1));
-        githubGraphDot.hidden = false;
-      }
+      githubGraphWeeks.textContent = "";
+      githubGraphWeeks.appendChild(dayFragment);
+
+      githubGraphMonths.textContent = "";
+      githubGraphMonths.style.gridTemplateColumns = "repeat(" + weekCount + ", minmax(0, 1fr))";
+      var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      monthNames.forEach(function (monthName, monthIndex) {
+        var firstOfMonth = new Date(Date.UTC(year, monthIndex, 1));
+        var weekIndex = Math.floor((firstOfMonth.getTime() - startDate.getTime()) / (7 * 86400000));
+        var label = document.createElement("span");
+        label.style.gridColumn = (weekIndex + 1) + " / span 4";
+        label.textContent = monthName;
+        githubGraphMonths.appendChild(label);
+      });
+
       if (githubGraphCallout) {
         githubGraphCallout.textContent = peakDay.count
           ? "Peak day " + formatGithubShortDate(peakDay.date) + " · " + peakDay.count
           : "No contributions yet";
       }
       if (githubContributionTotal) githubContributionTotal.textContent = reportedTotal.toLocaleString();
+      if (githubGraphCalendar) githubGraphCalendar.setAttribute("aria-label", "GitHub contribution heatmap for " + githubContributionsYear + ": " + reportedTotal.toLocaleString() + " contributions");
       if (githubGraphCard) githubGraphCard.classList.remove("is-error");
       if (githubContributionsStatus) {
         githubContributionsStatus.hidden = true;

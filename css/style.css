@@ -6383,68 +6383,145 @@ html[data-theme="day"] .gh-dash__nav span.is-active {
   white-space: nowrap;
 }
 
+.gh-graph {
+  --gh-cell-0: rgba(255, 255, 255, 0.07);
+  --gh-cell-1: #0e4429;
+  --gh-cell-2: #006d32;
+  --gh-cell-3: #26a641;
+  --gh-cell-4: #39d353;
+}
+
+html[data-theme="day"] .gh-graph {
+  --gh-cell-0: rgba(80, 50, 30, 0.12);
+  --gh-cell-1: #9be9a8;
+  --gh-cell-2: #40c463;
+  --gh-cell-3: #30a14e;
+  --gh-cell-4: #216e39;
+}
+
 .gh-graph__plot {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   min-width: 0;
 }
 
-.gh-graph__svg {
-  display: block;
-  width: 100%;
-  height: 82px;
-  overflow: visible;
-}
-
-.gh-graph__grid {
-  stroke: var(--border);
-  stroke-dasharray: 2 4;
-  stroke-width: 1;
-  opacity: 0.7;
-  vector-effect: non-scaling-stroke;
-}
-
-.gh-graph__area {
-  fill: color-mix(in oklab, var(--accent-2) 16%, transparent);
-  transition: opacity 0.25s ease;
-}
-
-.gh-graph__line {
-  fill: none;
-  stroke: var(--accent-2);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2;
-  transition: opacity 0.25s ease;
-  vector-effect: non-scaling-stroke;
-}
-
-.gh-graph__dot {
-  fill: var(--bg);
-  stroke: var(--accent-2);
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
-}
-
-.gh-graph__dot[hidden] {
-  display: none;
-}
-
-.gh-graph.is-error .gh-graph__area,
-.gh-graph.is-error .gh-graph__line {
-  opacity: 0.25;
+.gh-graph__calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
 }
 
 .gh-graph__months {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  margin-top: 2px;
-  padding: 0 1.5%;
+  gap: 2px;
+  height: 8px;
+  padding-left: 20px;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 7.5px;
+  font-size: 6.5px;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.gh-graph__months span {
+  overflow: visible;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.gh-graph__body {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 4px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.gh-graph__days {
+  display: grid;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 6.5px;
+  line-height: 1;
+}
+
+.gh-graph__days span {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.gh-graph__weeks {
+  display: grid;
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-width: 0;
+}
+
+.gh-graph__cell {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--gh-cell-0);
+}
+
+.gh-graph__cell[data-level="0"] {
+  background: var(--gh-cell-0);
+}
+
+.gh-graph__cell[data-level="1"] {
+  background: var(--gh-cell-1);
+}
+
+.gh-graph__cell[data-level="2"] {
+  background: var(--gh-cell-2);
+}
+
+.gh-graph__cell[data-level="3"] {
+  background: var(--gh-cell-3);
+}
+
+.gh-graph__cell[data-level="4"] {
+  background: var(--gh-cell-4);
+}
+
+.gh-graph__cell.is-outside {
+  background: transparent;
+}
+
+.gh-graph__foot {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.gh-graph__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 6.5px;
   letter-spacing: 0.02em;
   line-height: 1;
-  text-align: center;
+}
+
+.gh-graph__legend .gh-graph__cell {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  aspect-ratio: auto;
+}
+
+.gh-graph.is-error .gh-graph__calendar {
+  opacity: 0.25;
 }
 
 .gh-graph__status {
