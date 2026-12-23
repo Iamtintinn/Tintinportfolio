@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=96">
+  <link rel="stylesheet" href="css/style.css?v=99">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111214'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-size='14' font-weight='700' fill='%23D7A8B0'%3EKG%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -786,86 +786,144 @@
         </header>
 
         <div class="github-dashboard" data-github>
-          <dl class="github-stats" aria-label="GitHub profile statistics">
-            <div class="github-stat">
-              <dt>Public Repositories</dt>
-              <dd data-github-repo-count>—</dd>
-            </div>
-            <div class="github-stat">
-              <dt>Followers</dt>
-              <dd data-github-followers>—</dd>
-            </div>
-            <div class="github-stat">
-              <dt>Following</dt>
-              <dd data-github-following>—</dd>
-            </div>
-            <div class="github-stat">
-              <dt>Member Since</dt>
-              <dd data-github-since>—</dd>
-            </div>
-          </dl>
-
-          <section class="gh-card github-contributions" aria-labelledby="gh-contributions-title">
-            <div class="gh-card__head">
-              <div>
-                <p class="gh-card__eyebrow">Contribution activity</p>
-                <h3 class="gh-card__title" id="gh-contributions-title">2026 contributions</h3>
-              </div>
-              <p class="gh-contributions__total"><strong data-github-contribution-total>—</strong><span>contributions in 2026</span></p>
-            </div>
-
-            <p class="github-status" data-github-contributions-status aria-live="polite">Loading 2026 contribution activity…</p>
-
-            <div class="gh-calendar" data-github-calendar aria-busy="true" hidden>
-              <div class="gh-calendar__scroll" data-github-calendar-scroll>
-                <div class="gh-calendar__frame">
-                  <div class="gh-calendar__months" data-github-calendar-months aria-hidden="true"></div>
-                  <div class="gh-calendar__body">
-                    <div class="gh-calendar__weekdays" aria-hidden="true">
-                      <span></span>
-                      <span>Mon</span>
-                      <span></span>
-                      <span>Wed</span>
-                      <span></span>
-                      <span>Fri</span>
-                      <span></span>
-                    </div>
-                    <div class="gh-calendar__weeks" data-github-calendar-grid role="img" aria-label="GitHub contribution calendar for 2026"></div>
+          <div class="gh-spotlight" data-github-spotlight>
+            <div class="gh-spotlight__grid">
+              <div class="gh-spotlight__stage-col" data-gh-stage-col>
+                <figure class="gh-stage" data-gh-stage>
+                  <div class="gh-stage__chrome" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span class="gh-stage__url">github.com/Iamtintinn</span>
                   </div>
-                </div>
+                  <div class="gh-stage__viewport" data-gh-viewport>
+                    <div class="gh-camera" data-gh-camera>
+                      <div class="gh-shot" data-gh-shot>
+                        <div class="gh-dash">
+                          <aside class="gh-dash__aside">
+                            <div class="gh-profile-spot" data-gh-spot="profile">
+                              <div class="gh-account">
+                                <span class="gh-account__avatar" aria-hidden="true">KG</span>
+                                <span class="gh-account__text">
+                                  <span class="gh-account__name">Iamtintinn</span>
+                                  <span class="gh-account__handle">@Iamtintinn</span>
+                                </span>
+                              </div>
+                              <a class="gh-account__link" href="https://github.com/Iamtintinn" target="_blank" rel="noopener noreferrer">
+                                View profile
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                              </a>
+                            </div>
+                            <div class="gh-dash__nav" aria-hidden="true">
+                              <span class="is-active">Overview</span>
+                              <span>Contributions</span>
+                              <span>Repositories</span>
+                              <span>Profile</span>
+                            </div>
+                            <p class="gh-dash__aside-foot" aria-hidden="true"><span class="gh-dash__aside-dot"></span>Live GitHub data</p>
+                          </aside>
+                          <div class="gh-dash__main">
+                            <div class="gh-dash__head">
+                              <p class="gh-dash__title">Overview</p>
+                              <span class="gh-dash__pill">2026</span>
+                            </div>
+                            <dl class="gh-metrics" data-gh-spot="metrics" aria-label="GitHub profile statistics">
+                              <div class="gh-metric">
+                                <dt>Repositories</dt>
+                                <dd data-github-repo-count>—</dd>
+                              </div>
+                              <div class="gh-metric">
+                                <dt>Followers</dt>
+                                <dd data-github-followers>—</dd>
+                              </div>
+                              <div class="gh-metric">
+                                <dt>Following</dt>
+                                <dd data-github-following>—</dd>
+                              </div>
+                              <div class="gh-metric">
+                                <dt>Member since</dt>
+                                <dd data-github-since>—</dd>
+                              </div>
+                            </dl>
+                            <div class="gh-graph" data-gh-spot="contributions">
+                              <div class="gh-graph__head">
+                                <div class="gh-graph__summary">
+                                  <span class="gh-graph__label">Contributions · 2026</span>
+                                  <strong class="gh-graph__total" data-github-contribution-total>—</strong>
+                                </div>
+                                <span class="gh-graph__callout" data-github-graph-callout>Loading…</span>
+                              </div>
+                              <div class="gh-graph__plot">
+                                <svg class="gh-graph__svg" viewBox="0 0 420 82" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                  <line class="gh-graph__grid" x1="0" y1="20" x2="420" y2="20"/>
+                                  <line class="gh-graph__grid" x1="0" y1="42" x2="420" y2="42"/>
+                                  <line class="gh-graph__grid" x1="0" y1="64" x2="420" y2="64"/>
+                                  <path class="gh-graph__area" data-github-graph-area d="M0 78 L420 78 L420 82 L0 82 Z"/>
+                                  <path class="gh-graph__line" data-github-graph-line d="M0 78 L420 78"/>
+                                  <circle class="gh-graph__dot" data-github-graph-dot cx="0" cy="0" r="4" hidden/>
+                                </svg>
+                                <div class="gh-graph__months" aria-hidden="true">
+                                  <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+                                </div>
+                                <p class="gh-graph__status" data-github-contributions-status aria-live="polite">Loading 2026 activity…</p>
+                              </div>
+                            </div>
+                            <div class="gh-repos" data-gh-spot="repos">
+                              <div class="gh-repos__head">
+                                <p class="gh-repos__title">Recent repositories</p>
+                                <a class="gh-repos__link" href="https://github.com/Iamtintinn?tab=repositories" target="_blank" rel="noopener noreferrer">
+                                  All repositories
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                                </a>
+                              </div>
+                              <p class="gh-repos__status" data-github-status aria-live="polite">Loading repositories…</p>
+                              <ul class="gh-repo-list" data-github-list hidden aria-label="Recent public repositories"></ul>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="gh-spotlight-hole" data-gh-hole aria-hidden="true"></div>
+                      </div>
+                    </div>
+                  </div>
+                </figure>
               </div>
-              <p class="gh-calendar__hint">Scroll sideways to view the full year</p>
-              <div class="gh-calendar__footer">
-                <div class="gh-calendar__legend" aria-label="Contribution intensity legend">
-                  <span>Less</span>
-                  <span class="gh-day gh-day--0" aria-hidden="true"></span>
-                  <span class="gh-day gh-day--1" aria-hidden="true"></span>
-                  <span class="gh-day gh-day--2" aria-hidden="true"></span>
-                  <span class="gh-day gh-day--3" aria-hidden="true"></span>
-                  <span class="gh-day gh-day--4" aria-hidden="true"></span>
-                  <span>More</span>
-                </div>
-                <p class="gh-calendar__caption">Each square represents a day of GitHub contribution activity.</p>
-              </div>
+              <ol class="gh-spotlight__list" data-gh-list>
+                <li class="gh-spotlight__item">
+                  <button type="button" class="gh-spotlight__step" data-gh-spot-step data-gh-spot-target="metrics" aria-pressed="false">
+                    <span class="gh-spotlight__rail" aria-hidden="true"><span></span></span>
+                    <span class="gh-spotlight__num">01</span>
+                    <span class="gh-spotlight__title">Your GitHub at a glance</span>
+                    <span class="gh-spotlight__body">Public repositories, followers, and the account details that update live from the GitHub API.</span>
+                  </button>
+                </li>
+                <li class="gh-spotlight__item">
+                  <button type="button" class="gh-spotlight__step" data-gh-spot-step data-gh-spot-target="contributions" aria-pressed="false">
+                    <span class="gh-spotlight__rail" aria-hidden="true"><span></span></span>
+                    <span class="gh-spotlight__num">02</span>
+                    <span class="gh-spotlight__title">A full year on one graph</span>
+                    <span class="gh-spotlight__body">Every contribution in 2026, grouped by month, with the busiest day called out before anyone has to ask.</span>
+                  </button>
+                </li>
+                <li class="gh-spotlight__item">
+                  <button type="button" class="gh-spotlight__step" data-gh-spot-step data-gh-spot-target="repos" aria-pressed="false">
+                    <span class="gh-spotlight__rail" aria-hidden="true"><span></span></span>
+                    <span class="gh-spotlight__num">03</span>
+                    <span class="gh-spotlight__title">Recent repositories, itemized</span>
+                    <span class="gh-spotlight__body">The four latest public repositories, with their primary language and last-updated date, ready to open in one click.</span>
+                  </button>
+                </li>
+                <li class="gh-spotlight__item">
+                  <button type="button" class="gh-spotlight__step" data-gh-spot-step data-gh-spot-target="profile" aria-pressed="false">
+                    <span class="gh-spotlight__rail" aria-hidden="true"><span></span></span>
+                    <span class="gh-spotlight__num">04</span>
+                    <span class="gh-spotlight__title">One profile, everything in reach</span>
+                    <span class="gh-spotlight__body">Open the full profile for every public repository and the complete contribution history.</span>
+                  </button>
+                </li>
+              </ol>
             </div>
-
-            <div class="gh-tooltip" data-github-tooltip hidden></div>
-          </section>
-
-          <section class="gh-card github-repos-card" aria-labelledby="github-repos-title">
-            <div class="gh-card__head">
-              <div>
-                <p class="gh-card__eyebrow">Public repositories</p>
-                <h3 class="gh-card__title" id="github-repos-title">Recent repositories</h3>
-              </div>
-              <a class="gh-card__link" href="https://github.com/Iamtintinn?tab=repositories" target="_blank" rel="noopener noreferrer">
-                All repositories
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-              </a>
-            </div>
-            <p class="github-status" data-github-status aria-live="polite">Loading recent repositories…</p>
-            <ul class="github-repos" data-github-list hidden aria-label="Recent public repositories"></ul>
-          </section>
+            <p class="visually-hidden" data-gh-live aria-live="polite"></p>
+          </div>
 
           <div class="github-profile">
             <div>
@@ -933,6 +991,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=26" defer></script>
+  <script src="js/script.js?v=28" defer></script>
 </body>
 </html>

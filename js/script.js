@@ -57,6 +57,13 @@
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") setMenu(false);
     });
+
+    var desktopNav = window.matchMedia("(min-width: 981px)");
+    var closeMenuOnDesktop = function (event) {
+      if (event.matches) setMenu(false);
+    };
+    if (desktopNav.addEventListener) desktopNav.addEventListener("change", closeMenuOnDesktop);
+    else if (desktopNav.addListener) desktopNav.addListener(closeMenuOnDesktop);
   }
 
   var links = Array.prototype.slice.call(document.querySelectorAll(".site-nav a[href^='#']"));
@@ -557,14 +564,14 @@
     var githubContributionsUrl = "https://github-contributions-api.jogruber.de/v4/" + githubUser + "?y=" + githubContributionsYear;
     var githubStatus = githubPanel.querySelector("[data-github-status]");
     var githubList = githubPanel.querySelector("[data-github-list]");
-    var githubContributionsCard = githubPanel.querySelector(".github-contributions");
     var githubContributionsStatus = githubPanel.querySelector("[data-github-contributions-status]");
     var githubContributionTotal = githubPanel.querySelector("[data-github-contribution-total]");
-    var githubCalendar = githubPanel.querySelector("[data-github-calendar]");
-    var githubCalendarScroll = githubPanel.querySelector("[data-github-calendar-scroll]");
-    var githubCalendarMonths = githubPanel.querySelector("[data-github-calendar-months]");
-    var githubCalendarGrid = githubPanel.querySelector("[data-github-calendar-grid]");
-    var githubTooltip = githubPanel.querySelector("[data-github-tooltip]");
+    var githubGraphCallout = githubPanel.querySelector("[data-github-graph-callout]");
+    var githubGraphCard = githubPanel.querySelector(".gh-graph");
+    var githubGraphLine = githubPanel.querySelector("[data-github-graph-line]");
+    var githubGraphArea = githubPanel.querySelector("[data-github-graph-area]");
+    var githubGraphDot = githubPanel.querySelector("[data-github-graph-dot]");
+    var githubSpotlight = githubPanel.querySelector("[data-github-spotlight]");
     var githubLanguageColors = {
       HTML: "#e34c26",
       CSS: "#563d7c",
@@ -593,19 +600,20 @@
       return date.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
     }
 
-    function formatGithubContributionDate(dateKey) {
+    function formatGithubShortDate(dateKey) {
       var date = new Date(dateKey + "T00:00:00Z");
       if (isNaN(date.getTime())) return dateKey;
       return date.toLocaleDateString(undefined, {
         month: "short",
         day: "numeric",
-        year: "numeric",
         timeZone: "UTC"
       });
     }
 
     function showGithubFallback() {
+      if (githubList) githubList.hidden = true;
       if (githubStatus) {
+        githubStatus.hidden = false;
         githubStatus.textContent = "GitHub data is temporarily unavailable. Visit my profile to explore recent repositories.";
         githubStatus.classList.add("is-error");
       }
@@ -613,51 +621,18 @@
 
     function showGithubContributionsFallback(message) {
       if (githubContributionTotal) githubContributionTotal.textContent = "—";
-      if (githubCalendar) {
-        githubCalendar.hidden = true;
-        githubCalendar.setAttribute("aria-busy", "false");
-      }
-      if (githubTooltip) githubTooltip.hidden = true;
+      if (githubGraphCallout) githubGraphCallout.textContent = "Unavailable";
+      if (githubGraphDot) githubGraphDot.hidden = true;
+      if (githubGraphCard) githubGraphCard.classList.add("is-error");
       if (githubContributionsStatus) {
+        githubContributionsStatus.hidden = false;
         githubContributionsStatus.textContent = message || "2026 contribution activity is temporarily unavailable. Visit my GitHub profile for the latest contribution history.";
         githubContributionsStatus.classList.add("is-error");
       }
     }
 
-    function hideGithubDayTooltip() {
-      if (githubTooltip) githubTooltip.hidden = true;
-    }
-
-    function showGithubDayTooltip(day) {
-      if (!day || !githubTooltip || !githubContributionsCard) return;
-      var count = Number(day.getAttribute("data-count")) || 0;
-      var dateKey = day.getAttribute("data-date");
-      githubTooltip.textContent = count + " contribution" + (count === 1 ? "" : "s") + " on " + formatGithubContributionDate(dateKey);
-      githubTooltip.hidden = false;
-
-      var cardRect = githubContributionsCard.getBoundingClientRect();
-      var dayRect = day.getBoundingClientRect();
-      var left = dayRect.left + dayRect.width / 2 - cardRect.left;
-      left = Math.max(88, Math.min(cardRect.width - 88, left));
-      githubTooltip.style.left = left + "px";
-      githubTooltip.style.top = Math.max(38, dayRect.top - cardRect.top - 8) + "px";
-    }
-
-    function getGithubContributionLevel(entry, count, maxCount) {
-      if (entry && typeof entry.level === "number" && isFinite(entry.level)) {
-        return Math.max(0, Math.min(4, Math.round(entry.level)));
-      }
-      if (!count) return 0;
-      if (!maxCount) return 1;
-      var ratio = count / maxCount;
-      if (ratio <= 0.25) return 1;
-      if (ratio <= 0.5) return 2;
-      if (ratio <= 0.75) return 3;
-      return 4;
-    }
-
     function renderGithubContributions(data) {
-      if (!githubCalendar || !githubCalendarGrid || !githubCalendarMonths) return;
+      if (!githubGraphLine || !githubGraphArea) return;
 
       var entries = data && Array.isArray(data.contributions) ? data.contributions : [];
       if (!entries.length) {
@@ -667,7 +642,10 @@
 
       var contributionMap = {};
       var computedTotal = 0;
-      var maxCount = 0;
+      var monthTotals = [];
+      var month;
+      for (month = 0; month < 12; month++) monthTotals.push(0);
+      var peakDay = { count: 0, date: "" };
 
       entries.forEach(function (entry) {
         if (!entry || typeof entry.date !== "string" || entry.date.indexOf(githubContributionsYear + "-") !== 0) return;
@@ -677,7 +655,9 @@
           level: entry.level
         };
         computedTotal += count;
-        if (count > maxCount) maxCount = count;
+        var monthIndex = Number(entry.date.slice(5, 7)) - 1;
+        if (monthIndex >= 0 && monthIndex < 12) monthTotals[monthIndex] += count;
+        if (count > peakDay.count) peakDay = { count: count, date: entry.date };
       });
 
       if (!Object.keys(contributionMap).length) {
@@ -688,73 +668,47 @@
       var reportedTotal = data && data.total && typeof data.total[githubContributionsYear] === "number"
         ? data.total[githubContributionsYear]
         : computedTotal;
-
-      var start = new Date(Date.UTC(Number(githubContributionsYear), 0, 1));
-      var end = new Date(Date.UTC(Number(githubContributionsYear), 11, 31));
-      var oneDay = 86400000;
-      var totalDays = Math.round((end.getTime() - start.getTime()) / oneDay) + 1;
-      var leading = start.getUTCDay();
-      var totalCells = Math.ceil((leading + totalDays) / 7) * 7;
-      var weeksCount = totalCells / 7;
-      var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-      githubCalendarGrid.textContent = "";
-      githubCalendarMonths.textContent = "";
-      githubCalendarMonths.style.gridTemplateColumns = "repeat(" + weeksCount + ", var(--gh-cell))";
-
-      var fragment = document.createDocumentFragment();
-      var currentWeek = null;
-
-      for (var i = 0; i < totalCells; i++) {
-        if (i % 7 === 0) {
-          currentWeek = document.createElement("div");
-          currentWeek.className = "gh-calendar__week";
-          fragment.appendChild(currentWeek);
-        }
-
-        var cell = document.createElement("span");
-        var dayOffset = i - leading;
-
-        if (dayOffset < 0 || dayOffset >= totalDays) {
-          cell.className = "gh-day is-outside";
-          cell.setAttribute("aria-hidden", "true");
-        } else {
-          var date = new Date(start.getTime() + dayOffset * oneDay);
-          var dateKey = date.toISOString().slice(0, 10);
-          var contribution = contributionMap[dateKey];
-          var contributionCount = contribution ? contribution.count : 0;
-          var level = getGithubContributionLevel(contribution, contributionCount, maxCount);
-          var label = contributionCount + " contribution" + (contributionCount === 1 ? "" : "s") + " on " + formatGithubContributionDate(dateKey);
-
-          cell.className = "gh-day gh-day--" + level;
-          cell.setAttribute("data-date", dateKey);
-          cell.setAttribute("data-count", String(contributionCount));
-          cell.setAttribute("role", "img");
-          cell.setAttribute("aria-label", label);
-          cell.title = label;
-        }
-
-        currentWeek.appendChild(cell);
+      var graphWidth = 420;
+      var graphHeight = 82;
+      var padX = 10;
+      var plotTop = 10;
+      var plotBottom = 72;
+      var plotWidth = graphWidth - padX * 2;
+      var maxMonth = Math.max.apply(null, monthTotals.concat([1]));
+      var points = monthTotals.map(function (total, index) {
+        return {
+          total: total,
+          x: padX + (plotWidth * index) / 11,
+          y: plotBottom - (total / maxMonth) * (plotBottom - plotTop)
+        };
+      });
+      var linePath = points.map(function (point, index) {
+        return (index === 0 ? "M" : "L") + point.x.toFixed(1) + " " + point.y.toFixed(1);
+      }).join(" ");
+      var areaPath = linePath +
+        " L" + (padX + plotWidth).toFixed(1) + " " + graphHeight +
+        " L" + padX + " " + graphHeight + " Z";
+      var peakMonth = 0;
+      for (var i = 1; i < points.length; i++) {
+        if (points[i].total > points[peakMonth].total) peakMonth = i;
       }
 
-      githubCalendarGrid.appendChild(fragment);
-
-      for (var month = 0; month < 12; month++) {
-        var firstOfMonth = new Date(Date.UTC(Number(githubContributionsYear), month, 1));
-        var monthOffset = Math.round((firstOfMonth.getTime() - start.getTime()) / oneDay);
-        var monthWeek = Math.floor((leading + monthOffset) / 7);
-        var monthLabel = document.createElement("span");
-        monthLabel.className = "gh-calendar__month";
-        monthLabel.style.gridColumn = String(monthWeek + 1);
-        monthLabel.textContent = monthNames[month];
-        githubCalendarMonths.appendChild(monthLabel);
+      githubGraphLine.setAttribute("d", linePath);
+      githubGraphArea.setAttribute("d", areaPath);
+      if (githubGraphDot) {
+        githubGraphDot.setAttribute("cx", points[peakMonth].x.toFixed(1));
+        githubGraphDot.setAttribute("cy", points[peakMonth].y.toFixed(1));
+        githubGraphDot.hidden = false;
       }
-
-      githubCalendarGrid.setAttribute("aria-label", "Contribution calendar for 2026 showing " + reportedTotal + " total contributions.");
-      githubCalendar.hidden = false;
-      githubCalendar.setAttribute("aria-busy", "false");
+      if (githubGraphCallout) {
+        githubGraphCallout.textContent = peakDay.count
+          ? "Peak day " + formatGithubShortDate(peakDay.date) + " · " + peakDay.count
+          : "No contributions yet";
+      }
       if (githubContributionTotal) githubContributionTotal.textContent = reportedTotal.toLocaleString();
+      if (githubGraphCard) githubGraphCard.classList.remove("is-error");
       if (githubContributionsStatus) {
+        githubContributionsStatus.hidden = true;
         githubContributionsStatus.textContent = "";
         githubContributionsStatus.classList.remove("is-error");
       }
@@ -771,96 +725,263 @@
 
       if (!githubItems.length) {
         githubList.hidden = true;
-        if (githubStatus) githubStatus.textContent = "No public repositories to display yet.";
+        if (githubStatus) {
+          githubStatus.hidden = false;
+          githubStatus.textContent = "No public repositories to display yet.";
+          githubStatus.classList.remove("is-error");
+        }
         return;
       }
 
       githubItems.forEach(function (repo) {
         var repoUrl = repo.html_url || "https://github.com/" + githubUser + "/" + repo.name;
         var item = document.createElement("li");
-        item.className = "github-repo";
+        item.className = "gh-repo";
 
-        var head = document.createElement("div");
-        head.className = "github-repo__head";
-
-        var icon = document.createElement("span");
-        icon.className = "github-repo__icon";
-        icon.setAttribute("aria-hidden", "true");
-        icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
-        head.appendChild(icon);
-
-        var name = document.createElement("h3");
-        name.className = "github-repo__name";
-        var nameLink = document.createElement("a");
-        nameLink.href = repoUrl;
-        nameLink.target = "_blank";
-        nameLink.rel = "noopener noreferrer";
-        nameLink.textContent = repo.name;
-        name.appendChild(nameLink);
-        head.appendChild(name);
-
-        var openLink = document.createElement("a");
-        openLink.className = "github-repo__open";
-        openLink.href = repoUrl;
-        openLink.target = "_blank";
-        openLink.rel = "noopener noreferrer";
-        openLink.setAttribute("aria-label", "Open " + repo.name + " on GitHub");
-        openLink.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
-        head.appendChild(openLink);
-
-        item.appendChild(head);
-
-        var description = document.createElement("p");
-        description.className = "github-repo__description";
-        if (repo.description) {
-          description.textContent = repo.description;
-        } else {
-          description.textContent = "No description provided.";
-          description.classList.add("is-empty");
-        }
-        item.appendChild(description);
-
-        var meta = document.createElement("div");
-        meta.className = "github-repo__meta";
+        var name = document.createElement("a");
+        name.className = "gh-repo__name";
+        name.href = repoUrl;
+        name.target = "_blank";
+        name.rel = "noopener noreferrer";
+        name.textContent = repo.name;
+        name.title = repo.name;
+        item.appendChild(name);
 
         var language = document.createElement("span");
+        language.className = "gh-repo__lang";
         var languageDot = document.createElement("span");
-        languageDot.className = "github-repo__language-dot";
+        languageDot.className = "gh-repo__dot";
         languageDot.style.backgroundColor = (repo.language && githubLanguageColors[repo.language]) || "var(--accent-2)";
+        languageDot.setAttribute("aria-hidden", "true");
         language.appendChild(languageDot);
-        language.appendChild(document.createTextNode(repo.language || "Not specified"));
-        meta.appendChild(language);
+        language.appendChild(document.createTextNode(repo.language || "Unknown"));
+        item.appendChild(language);
 
         var updated = document.createElement("span");
-        updated.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-        updated.appendChild(document.createTextNode(repo.updated_at ? "Updated " + formatGithubRepoDate(repo.updated_at) : "Update date unavailable"));
-        meta.appendChild(updated);
+        updated.className = "gh-repo__updated";
+        if (repo.updated_at) {
+          var updatedLabel = "Updated " + formatGithubRepoDate(repo.updated_at);
+          updated.textContent = formatGithubRepoDate(repo.updated_at);
+          updated.title = updatedLabel;
+        } else {
+          updated.textContent = "—";
+        }
+        item.appendChild(updated);
 
-        item.appendChild(meta);
         githubList.appendChild(item);
       });
 
       githubList.hidden = false;
       if (githubStatus) {
+        githubStatus.hidden = true;
         githubStatus.textContent = "";
         githubStatus.classList.remove("is-error");
       }
     }
 
-    if (githubCalendarGrid && githubTooltip) {
-      githubCalendarGrid.addEventListener("pointerover", function (event) {
-        var day = event.target.closest ? event.target.closest("[data-date]") : null;
-        if (day) showGithubDayTooltip(day);
-      });
-      githubCalendarGrid.addEventListener("pointerleave", hideGithubDayTooltip);
-      githubCalendarGrid.addEventListener("click", function (event) {
-        var day = event.target.closest ? event.target.closest("[data-date]") : null;
-        if (day) showGithubDayTooltip(day);
-      });
-      if (githubCalendarScroll) {
-        githubCalendarScroll.addEventListener("scroll", hideGithubDayTooltip, { passive: true });
+    if (githubSpotlight) {
+      var ghStageCol = githubSpotlight.querySelector("[data-gh-stage-col]");
+      var ghStage = githubSpotlight.querySelector("[data-gh-stage]");
+      var ghViewport = githubSpotlight.querySelector("[data-gh-viewport]");
+      var ghCamera = githubSpotlight.querySelector("[data-gh-camera]");
+      var ghShot = githubSpotlight.querySelector("[data-gh-shot]");
+      var ghHole = githubSpotlight.querySelector("[data-gh-hole]");
+      var ghList = githubSpotlight.querySelector("[data-gh-list]");
+      var ghLive = githubSpotlight.querySelector("[data-gh-live]");
+      var ghSteps = Array.prototype.slice.call(githubSpotlight.querySelectorAll("[data-gh-spot-step]"));
+      var ghHeader = document.querySelector("[data-header]");
+
+      if (ghStageCol && ghStage && ghViewport && ghCamera && ghShot && ghHole && ghList && ghSteps.length) {
+        var GH_DESIGN_WIDTH = 640;
+        var GH_DESIGN_HEIGHT = 440;
+        var GH_PAD = 18;
+        var GH_MAX_ZOOM = 2.2;
+        var GH_CATCH = 28;
+        var GH_HOLE_PAD = 6;
+        var ghDesktop = window.matchMedia(
+          "(min-width: 921px), (min-width: 540px) and (max-width: 920px) and (max-height: 560px)"
+        );
+        var ghActive = null;
+        var ghFrame = 0;
+        var ghLockedUntil = 0;
+
+        function ghHeaderHeight() {
+          if (!ghHeader) return 0;
+          return ghHeader.getBoundingClientRect().height || 0;
+        }
+
+        function ghIsStacked() {
+          return !ghDesktop.matches;
+        }
+
+        function ghMeasureSpot(spot) {
+          var el = ghShot.querySelector('[data-gh-spot="' + spot + '"]');
+          if (!el) return null;
+          var x = 0;
+          var y = 0;
+          var node = el;
+          while (node && node !== ghShot) {
+            x += node.offsetLeft;
+            y += node.offsetTop;
+            node = node.offsetParent;
+          }
+          return { x: x, y: y, w: el.offsetWidth, h: el.offsetHeight };
+        }
+
+        function ghPositionStage(animate) {
+          var fit = ghViewport.clientWidth / GH_DESIGN_WIDTH;
+          if (!fit || !isFinite(fit)) fit = 1;
+          ghShot.style.setProperty("--gh-fit", String(fit));
+
+          var spot = ghActive === null ? null : ghSteps[ghActive].getAttribute("data-gh-spot-target");
+          var region = spot ? ghMeasureSpot(spot) : null;
+          var zoom = 1;
+          var x = 0;
+          var y = 0;
+          var holeBox = { x: 0, y: 0, w: GH_DESIGN_WIDTH, h: GH_DESIGN_HEIGHT };
+          var dim = region ? 1 : 0;
+
+          if (region) {
+            holeBox = {
+              x: region.x - GH_HOLE_PAD,
+              y: region.y - GH_HOLE_PAD,
+              w: region.w + GH_HOLE_PAD * 2,
+              h: region.h + GH_HOLE_PAD * 2
+            };
+            zoom = Math.min(
+              GH_DESIGN_WIDTH / (region.w + GH_PAD * 2),
+              GH_DESIGN_HEIGHT / (region.h + GH_PAD * 2),
+              GH_MAX_ZOOM
+            );
+            var cx = region.x + region.w / 2;
+            var cy = region.y + region.h / 2;
+            x = Math.min(0, Math.max(GH_DESIGN_WIDTH - GH_DESIGN_WIDTH * zoom, GH_DESIGN_WIDTH / 2 - cx * zoom));
+            y = Math.min(0, Math.max(GH_DESIGN_HEIGHT - GH_DESIGN_HEIGHT * zoom, GH_DESIGN_HEIGHT / 2 - cy * zoom));
+          }
+
+          if (!motionOk) {
+            x = 0;
+            y = 0;
+            zoom = 1;
+          }
+
+          if (!animate) githubSpotlight.classList.remove("is-enhanced");
+          ghCamera.style.setProperty("--gh-cam-x", (x * fit).toFixed(2) + "px");
+          ghCamera.style.setProperty("--gh-cam-y", (y * fit).toFixed(2) + "px");
+          ghCamera.style.setProperty("--gh-cam-scale", zoom.toFixed(4));
+          ghHole.style.left = holeBox.x.toFixed(1) + "px";
+          ghHole.style.top = holeBox.y.toFixed(1) + "px";
+          ghHole.style.width = holeBox.w.toFixed(1) + "px";
+          ghHole.style.height = holeBox.h.toFixed(1) + "px";
+          ghHole.style.opacity = String(dim);
+          if (!animate) void ghShot.offsetWidth;
+        }
+
+        function ghUpdateStickyTop() {
+          if (ghDesktop.matches) {
+            var stageHeight = ghStageCol.offsetHeight;
+            var top = Math.max(ghHeaderHeight() + 12, (window.innerHeight - stageHeight) / 2);
+            githubSpotlight.style.setProperty("--gh-sticky-top", Math.round(top) + "px");
+          } else {
+            githubSpotlight.style.removeProperty("--gh-sticky-top");
+          }
+        }
+
+        function ghRefreshStage(animate) {
+          ghUpdateStickyTop();
+          ghPositionStage(animate);
+        }
+
+        function ghSetActive(index) {
+          if (index === ghActive) return;
+          ghActive = index;
+          ghSteps.forEach(function (step, i) {
+            var on = i === index;
+            step.classList.toggle("is-active", on);
+            step.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          if (ghLive) {
+            if (index === null) {
+              ghLive.textContent = "";
+            } else {
+              var titleEl = ghSteps[index].querySelector(".gh-spotlight__title");
+              ghLive.textContent = "Showing: " + (titleEl ? titleEl.textContent : "");
+            }
+          }
+          ghPositionStage(true);
+        }
+
+        function ghReadingLine() {
+          if (ghIsStacked()) {
+            var stageRect = ghStageCol.getBoundingClientRect();
+            var top = Math.max(ghHeaderHeight(), stageRect.bottom);
+            return (top + window.innerHeight) / 2;
+          }
+          return window.innerHeight / 2;
+        }
+
+        function ghMeasureSpotlight() {
+          ghFrame = 0;
+          if (performance.now() < ghLockedUntil) return;
+          var line = ghReadingLine();
+          var firstRect = ghSteps[0].getBoundingClientRect();
+          var lastRect = ghSteps[ghSteps.length - 1].getBoundingClientRect();
+          var found = null;
+          var best = Infinity;
+          if (line >= firstRect.top - GH_CATCH && line <= lastRect.bottom + GH_CATCH) {
+            ghSteps.forEach(function (step, index) {
+              var rect = step.getBoundingClientRect();
+              var distance = line < rect.top ? rect.top - line : line > rect.bottom ? line - rect.bottom : 0;
+              if (distance < best) {
+                best = distance;
+                found = index;
+              }
+            });
+          }
+          if (found !== ghActive) ghSetActive(found);
+        }
+
+        function ghSelect(index) {
+          var step = ghSteps[index];
+          if (!step) return;
+          ghSetActive(index);
+          var line;
+          if (ghIsStacked()) {
+            line = (ghHeaderHeight() + ghStageCol.offsetHeight + window.innerHeight) / 2;
+          } else {
+            line = window.innerHeight / 2;
+          }
+          var rect = step.getBoundingClientRect();
+          var delta = rect.top + rect.height / 2 - line;
+          ghLockedUntil = performance.now() + (motionOk ? 900 : 50);
+          window.scrollBy({ top: delta, behavior: motionOk ? "smooth" : "auto" });
+        }
+
+        ghRefreshStage(false);
+        requestAnimationFrame(function () {
+          githubSpotlight.classList.add("is-enhanced");
+        });
+        ghMeasureSpotlight();
+
+        ghSteps.forEach(function (step, index) {
+          step.addEventListener("click", function () {
+            ghSelect(index);
+          });
+        });
+
+        window.addEventListener(
+          "scroll",
+          function () {
+            if (!ghFrame) ghFrame = requestAnimationFrame(ghMeasureSpotlight);
+          },
+          { passive: true }
+        );
+
+        window.addEventListener("resize", function () {
+          ghRefreshStage(true);
+          if (!ghFrame) ghFrame = requestAnimationFrame(ghMeasureSpotlight);
+        });
       }
-      window.addEventListener("resize", hideGithubDayTooltip);
     }
 
     fetch(githubUserUrl, { headers: { Accept: "application/vnd.github+json" } })
