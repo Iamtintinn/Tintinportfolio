@@ -551,10 +551,28 @@
   var githubPanel = document.querySelector("[data-github]");
   if (githubPanel && "fetch" in window) {
     var githubUser = "Iamtintinn";
+    var githubContributionsYear = "2026";
     var githubUserUrl = "https://api.github.com/users/" + githubUser;
-    var githubReposUrl = "https://api.github.com/users/" + githubUser + "/repos?sort=updated&per_page=6";
+    var githubReposUrl = "https://api.github.com/users/" + githubUser + "/repos?sort=updated&per_page=10";
+    var githubContributionsUrl = "https://github-contributions-api.jogruber.de/v4/" + githubUser + "?y=" + githubContributionsYear;
     var githubStatus = githubPanel.querySelector("[data-github-status]");
     var githubList = githubPanel.querySelector("[data-github-list]");
+    var githubContributionsCard = githubPanel.querySelector(".github-contributions");
+    var githubContributionsStatus = githubPanel.querySelector("[data-github-contributions-status]");
+    var githubContributionTotal = githubPanel.querySelector("[data-github-contribution-total]");
+    var githubCalendar = githubPanel.querySelector("[data-github-calendar]");
+    var githubCalendarScroll = githubPanel.querySelector("[data-github-calendar-scroll]");
+    var githubCalendarMonths = githubPanel.querySelector("[data-github-calendar-months]");
+    var githubCalendarGrid = githubPanel.querySelector("[data-github-calendar-grid]");
+    var githubTooltip = githubPanel.querySelector("[data-github-tooltip]");
+    var githubLanguageColors = {
+      HTML: "#e34c26",
+      CSS: "#563d7c",
+      JavaScript: "#f1e05a",
+      PHP: "#4f5d95",
+      Python: "#3572a5",
+      SQL: "#e38c00"
+    };
 
     function setGithubText(selector, value) {
       var target = githubPanel.querySelector(selector);
@@ -563,16 +581,182 @@
       }
     }
 
-    function formatGithubDate(value) {
+    function formatGithubMonthYear(value) {
       var date = new Date(value);
       if (isNaN(date.getTime())) return "";
-      return date.toLocaleDateString(undefined, { month: "short", year: "numeric" });
+      return date.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+    }
+
+    function formatGithubRepoDate(value) {
+      var date = new Date(value);
+      if (isNaN(date.getTime())) return "";
+      return date.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+    }
+
+    function formatGithubContributionDate(dateKey) {
+      var date = new Date(dateKey + "T00:00:00Z");
+      if (isNaN(date.getTime())) return dateKey;
+      return date.toLocaleDateString(undefined, {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC"
+      });
     }
 
     function showGithubFallback() {
       if (githubStatus) {
         githubStatus.textContent = "GitHub data is temporarily unavailable. Visit my profile to explore recent repositories.";
         githubStatus.classList.add("is-error");
+      }
+    }
+
+    function showGithubContributionsFallback(message) {
+      if (githubContributionTotal) githubContributionTotal.textContent = "—";
+      if (githubCalendar) {
+        githubCalendar.hidden = true;
+        githubCalendar.setAttribute("aria-busy", "false");
+      }
+      if (githubTooltip) githubTooltip.hidden = true;
+      if (githubContributionsStatus) {
+        githubContributionsStatus.textContent = message || "2026 contribution activity is temporarily unavailable. Visit my GitHub profile for the latest contribution history.";
+        githubContributionsStatus.classList.add("is-error");
+      }
+    }
+
+    function hideGithubDayTooltip() {
+      if (githubTooltip) githubTooltip.hidden = true;
+    }
+
+    function showGithubDayTooltip(day) {
+      if (!day || !githubTooltip || !githubContributionsCard) return;
+      var count = Number(day.getAttribute("data-count")) || 0;
+      var dateKey = day.getAttribute("data-date");
+      githubTooltip.textContent = count + " contribution" + (count === 1 ? "" : "s") + " on " + formatGithubContributionDate(dateKey);
+      githubTooltip.hidden = false;
+
+      var cardRect = githubContributionsCard.getBoundingClientRect();
+      var dayRect = day.getBoundingClientRect();
+      var left = dayRect.left + dayRect.width / 2 - cardRect.left;
+      left = Math.max(88, Math.min(cardRect.width - 88, left));
+      githubTooltip.style.left = left + "px";
+      githubTooltip.style.top = Math.max(38, dayRect.top - cardRect.top - 8) + "px";
+    }
+
+    function getGithubContributionLevel(entry, count, maxCount) {
+      if (entry && typeof entry.level === "number" && isFinite(entry.level)) {
+        return Math.max(0, Math.min(4, Math.round(entry.level)));
+      }
+      if (!count) return 0;
+      if (!maxCount) return 1;
+      var ratio = count / maxCount;
+      if (ratio <= 0.25) return 1;
+      if (ratio <= 0.5) return 2;
+      if (ratio <= 0.75) return 3;
+      return 4;
+    }
+
+    function renderGithubContributions(data) {
+      if (!githubCalendar || !githubCalendarGrid || !githubCalendarMonths) return;
+
+      var entries = data && Array.isArray(data.contributions) ? data.contributions : [];
+      if (!entries.length) {
+        showGithubContributionsFallback("No contribution data is available for 2026 yet.");
+        return;
+      }
+
+      var contributionMap = {};
+      var computedTotal = 0;
+      var maxCount = 0;
+
+      entries.forEach(function (entry) {
+        if (!entry || typeof entry.date !== "string" || entry.date.indexOf(githubContributionsYear + "-") !== 0) return;
+        var count = typeof entry.count === "number" && isFinite(entry.count) ? Math.max(0, entry.count) : 0;
+        contributionMap[entry.date] = {
+          count: count,
+          level: entry.level
+        };
+        computedTotal += count;
+        if (count > maxCount) maxCount = count;
+      });
+
+      if (!Object.keys(contributionMap).length) {
+        showGithubContributionsFallback("No contribution data is available for 2026 yet.");
+        return;
+      }
+
+      var reportedTotal = data && data.total && typeof data.total[githubContributionsYear] === "number"
+        ? data.total[githubContributionsYear]
+        : computedTotal;
+
+      var start = new Date(Date.UTC(Number(githubContributionsYear), 0, 1));
+      var end = new Date(Date.UTC(Number(githubContributionsYear), 11, 31));
+      var oneDay = 86400000;
+      var totalDays = Math.round((end.getTime() - start.getTime()) / oneDay) + 1;
+      var leading = start.getUTCDay();
+      var totalCells = Math.ceil((leading + totalDays) / 7) * 7;
+      var weeksCount = totalCells / 7;
+      var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      githubCalendarGrid.textContent = "";
+      githubCalendarMonths.textContent = "";
+      githubCalendarMonths.style.gridTemplateColumns = "repeat(" + weeksCount + ", var(--gh-cell))";
+
+      var fragment = document.createDocumentFragment();
+      var currentWeek = null;
+
+      for (var i = 0; i < totalCells; i++) {
+        if (i % 7 === 0) {
+          currentWeek = document.createElement("div");
+          currentWeek.className = "gh-calendar__week";
+          fragment.appendChild(currentWeek);
+        }
+
+        var cell = document.createElement("span");
+        var dayOffset = i - leading;
+
+        if (dayOffset < 0 || dayOffset >= totalDays) {
+          cell.className = "gh-day is-outside";
+          cell.setAttribute("aria-hidden", "true");
+        } else {
+          var date = new Date(start.getTime() + dayOffset * oneDay);
+          var dateKey = date.toISOString().slice(0, 10);
+          var contribution = contributionMap[dateKey];
+          var contributionCount = contribution ? contribution.count : 0;
+          var level = getGithubContributionLevel(contribution, contributionCount, maxCount);
+          var label = contributionCount + " contribution" + (contributionCount === 1 ? "" : "s") + " on " + formatGithubContributionDate(dateKey);
+
+          cell.className = "gh-day gh-day--" + level;
+          cell.setAttribute("data-date", dateKey);
+          cell.setAttribute("data-count", String(contributionCount));
+          cell.setAttribute("role", "img");
+          cell.setAttribute("aria-label", label);
+          cell.title = label;
+        }
+
+        currentWeek.appendChild(cell);
+      }
+
+      githubCalendarGrid.appendChild(fragment);
+
+      for (var month = 0; month < 12; month++) {
+        var firstOfMonth = new Date(Date.UTC(Number(githubContributionsYear), month, 1));
+        var monthOffset = Math.round((firstOfMonth.getTime() - start.getTime()) / oneDay);
+        var monthWeek = Math.floor((leading + monthOffset) / 7);
+        var monthLabel = document.createElement("span");
+        monthLabel.className = "gh-calendar__month";
+        monthLabel.style.gridColumn = String(monthWeek + 1);
+        monthLabel.textContent = monthNames[month];
+        githubCalendarMonths.appendChild(monthLabel);
+      }
+
+      githubCalendarGrid.setAttribute("aria-label", "Contribution calendar for 2026 showing " + reportedTotal + " total contributions.");
+      githubCalendar.hidden = false;
+      githubCalendar.setAttribute("aria-busy", "false");
+      if (githubContributionTotal) githubContributionTotal.textContent = reportedTotal.toLocaleString();
+      if (githubContributionsStatus) {
+        githubContributionsStatus.textContent = "";
+        githubContributionsStatus.classList.remove("is-error");
       }
     }
 
@@ -592,38 +776,91 @@
       }
 
       githubItems.forEach(function (repo) {
+        var repoUrl = repo.html_url || "https://github.com/" + githubUser + "/" + repo.name;
         var item = document.createElement("li");
-        item.className = "github-list__item";
+        item.className = "github-repo";
 
-        var link = document.createElement("a");
-        link.className = "github-list__name";
-        link.href = repo.html_url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = repo.name;
-        item.appendChild(link);
+        var head = document.createElement("div");
+        head.className = "github-repo__head";
 
-        var metaParts = [];
-        if (repo.language) metaParts.push(repo.language);
-        if (repo.updated_at) metaParts.push("Updated " + formatGithubDate(repo.updated_at));
+        var icon = document.createElement("span");
+        icon.className = "github-repo__icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
+        head.appendChild(icon);
 
-        var meta = document.createElement("p");
-        meta.className = "github-list__meta";
-        meta.textContent = metaParts.length ? metaParts.join(" · ") : "Public repository";
-        item.appendChild(meta);
+        var name = document.createElement("h3");
+        name.className = "github-repo__name";
+        var nameLink = document.createElement("a");
+        nameLink.href = repoUrl;
+        nameLink.target = "_blank";
+        nameLink.rel = "noopener noreferrer";
+        nameLink.textContent = repo.name;
+        name.appendChild(nameLink);
+        head.appendChild(name);
 
+        var openLink = document.createElement("a");
+        openLink.className = "github-repo__open";
+        openLink.href = repoUrl;
+        openLink.target = "_blank";
+        openLink.rel = "noopener noreferrer";
+        openLink.setAttribute("aria-label", "Open " + repo.name + " on GitHub");
+        openLink.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+        head.appendChild(openLink);
+
+        item.appendChild(head);
+
+        var description = document.createElement("p");
+        description.className = "github-repo__description";
         if (repo.description) {
-          var description = document.createElement("p");
-          description.className = "github-list__description";
           description.textContent = repo.description;
-          item.appendChild(description);
+        } else {
+          description.textContent = "No description provided.";
+          description.classList.add("is-empty");
         }
+        item.appendChild(description);
 
+        var meta = document.createElement("div");
+        meta.className = "github-repo__meta";
+
+        var language = document.createElement("span");
+        var languageDot = document.createElement("span");
+        languageDot.className = "github-repo__language-dot";
+        languageDot.style.backgroundColor = (repo.language && githubLanguageColors[repo.language]) || "var(--accent-2)";
+        language.appendChild(languageDot);
+        language.appendChild(document.createTextNode(repo.language || "Not specified"));
+        meta.appendChild(language);
+
+        var updated = document.createElement("span");
+        updated.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+        updated.appendChild(document.createTextNode(repo.updated_at ? "Updated " + formatGithubRepoDate(repo.updated_at) : "Update date unavailable"));
+        meta.appendChild(updated);
+
+        item.appendChild(meta);
         githubList.appendChild(item);
       });
 
       githubList.hidden = false;
-      if (githubStatus) githubStatus.textContent = "";
+      if (githubStatus) {
+        githubStatus.textContent = "";
+        githubStatus.classList.remove("is-error");
+      }
+    }
+
+    if (githubCalendarGrid && githubTooltip) {
+      githubCalendarGrid.addEventListener("pointerover", function (event) {
+        var day = event.target.closest ? event.target.closest("[data-date]") : null;
+        if (day) showGithubDayTooltip(day);
+      });
+      githubCalendarGrid.addEventListener("pointerleave", hideGithubDayTooltip);
+      githubCalendarGrid.addEventListener("click", function (event) {
+        var day = event.target.closest ? event.target.closest("[data-date]") : null;
+        if (day) showGithubDayTooltip(day);
+      });
+      if (githubCalendarScroll) {
+        githubCalendarScroll.addEventListener("scroll", hideGithubDayTooltip, { passive: true });
+      }
+      window.addEventListener("resize", hideGithubDayTooltip);
     }
 
     fetch(githubUserUrl, { headers: { Accept: "application/vnd.github+json" } })
@@ -635,7 +872,7 @@
         setGithubText("[data-github-repo-count]", user.public_repos);
         setGithubText("[data-github-followers]", user.followers);
         setGithubText("[data-github-following]", user.following);
-        setGithubText("[data-github-since]", user.created_at ? formatGithubDate(user.created_at) : "—");
+        setGithubText("[data-github-since]", user.created_at ? formatGithubMonthYear(user.created_at) : "—");
       })
       .catch(function () {});
 
@@ -649,6 +886,18 @@
         renderGithubRepos(repos);
       })
       .catch(showGithubFallback);
+
+    fetch(githubContributionsUrl, { headers: { Accept: "application/json" } })
+      .then(function (response) {
+        if (!response.ok) throw new Error("GitHub contributions request failed");
+        return response.json();
+      })
+      .then(function (data) {
+        renderGithubContributions(data);
+      })
+      .catch(function () {
+        showGithubContributionsFallback();
+      });
   }
 
   var radialGallery = document.querySelector("[data-radial-gallery]");

@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=94">
+  <link rel="stylesheet" href="css/style.css?v=96">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111214'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-size='14' font-weight='700' fill='%23D7A8B0'%3EKG%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -777,37 +777,105 @@
       </div>
     </section>
 
-    <section class="section" id="github" data-reveal>
+    <section class="section github-section" id="github" data-reveal>
       <div class="wrap">
         <header class="section-head">
           <p class="eyebrow"><span>// 08</span> github</p>
           <h2>GitHub Activity</h2>
-          <p class="section-intro">Recent public repositories and a link to my GitHub profile.</p>
+          <p class="section-intro">Live statistics, 2026 contribution activity, and recent public repositories from my GitHub profile.</p>
         </header>
 
-        <div class="github-panel" data-github>
-          <dl class="github-stats">
-            <div>
+        <div class="github-dashboard" data-github>
+          <dl class="github-stats" aria-label="GitHub profile statistics">
+            <div class="github-stat">
               <dt>Public Repositories</dt>
               <dd data-github-repo-count>—</dd>
             </div>
-            <div>
+            <div class="github-stat">
               <dt>Followers</dt>
               <dd data-github-followers>—</dd>
             </div>
-            <div>
+            <div class="github-stat">
               <dt>Following</dt>
               <dd data-github-following>—</dd>
             </div>
-            <div>
+            <div class="github-stat">
               <dt>Member Since</dt>
               <dd data-github-since>—</dd>
             </div>
           </dl>
-          <p class="github-status" data-github-status aria-live="polite">Loading recent repositories…</p>
-          <ul class="github-list" data-github-list hidden aria-label="Recent public repositories"></ul>
-          <div class="feature-actions">
-            <a class="btn btn-ghost" href="https://github.com/Iamtintinn" target="_blank" rel="noopener noreferrer">View Profile &amp; Contribution Activity</a>
+
+          <section class="gh-card github-contributions" aria-labelledby="gh-contributions-title">
+            <div class="gh-card__head">
+              <div>
+                <p class="gh-card__eyebrow">Contribution activity</p>
+                <h3 class="gh-card__title" id="gh-contributions-title">2026 contributions</h3>
+              </div>
+              <p class="gh-contributions__total"><strong data-github-contribution-total>—</strong><span>contributions in 2026</span></p>
+            </div>
+
+            <p class="github-status" data-github-contributions-status aria-live="polite">Loading 2026 contribution activity…</p>
+
+            <div class="gh-calendar" data-github-calendar aria-busy="true" hidden>
+              <div class="gh-calendar__scroll" data-github-calendar-scroll>
+                <div class="gh-calendar__frame">
+                  <div class="gh-calendar__months" data-github-calendar-months aria-hidden="true"></div>
+                  <div class="gh-calendar__body">
+                    <div class="gh-calendar__weekdays" aria-hidden="true">
+                      <span></span>
+                      <span>Mon</span>
+                      <span></span>
+                      <span>Wed</span>
+                      <span></span>
+                      <span>Fri</span>
+                      <span></span>
+                    </div>
+                    <div class="gh-calendar__weeks" data-github-calendar-grid role="img" aria-label="GitHub contribution calendar for 2026"></div>
+                  </div>
+                </div>
+              </div>
+              <p class="gh-calendar__hint">Scroll sideways to view the full year</p>
+              <div class="gh-calendar__footer">
+                <div class="gh-calendar__legend" aria-label="Contribution intensity legend">
+                  <span>Less</span>
+                  <span class="gh-day gh-day--0" aria-hidden="true"></span>
+                  <span class="gh-day gh-day--1" aria-hidden="true"></span>
+                  <span class="gh-day gh-day--2" aria-hidden="true"></span>
+                  <span class="gh-day gh-day--3" aria-hidden="true"></span>
+                  <span class="gh-day gh-day--4" aria-hidden="true"></span>
+                  <span>More</span>
+                </div>
+                <p class="gh-calendar__caption">Each square represents a day of GitHub contribution activity.</p>
+              </div>
+            </div>
+
+            <div class="gh-tooltip" data-github-tooltip hidden></div>
+          </section>
+
+          <section class="gh-card github-repos-card" aria-labelledby="github-repos-title">
+            <div class="gh-card__head">
+              <div>
+                <p class="gh-card__eyebrow">Public repositories</p>
+                <h3 class="gh-card__title" id="github-repos-title">Recent repositories</h3>
+              </div>
+              <a class="gh-card__link" href="https://github.com/Iamtintinn?tab=repositories" target="_blank" rel="noopener noreferrer">
+                All repositories
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+            </div>
+            <p class="github-status" data-github-status aria-live="polite">Loading recent repositories…</p>
+            <ul class="github-repos" data-github-list hidden aria-label="Recent public repositories"></ul>
+          </section>
+
+          <div class="github-profile">
+            <div>
+              <p class="github-profile__eyebrow">Keep exploring</p>
+              <p class="github-profile__text">See all repositories and contribution history on GitHub.</p>
+            </div>
+            <a class="btn btn-primary" href="https://github.com/Iamtintinn" target="_blank" rel="noopener noreferrer">
+              View GitHub Profile
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            </a>
           </div>
         </div>
       </div>
@@ -865,6 +933,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=25" defer></script>
+  <script src="js/script.js?v=26" defer></script>
 </body>
 </html>
